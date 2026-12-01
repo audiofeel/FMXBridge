@@ -57,7 +57,7 @@
         <GenDll>true</GenDll>
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
         <SanitizedProjectName>FMXBridge</SanitizedProjectName>
-        <DCC_UnitSearchPath>.\Fix;.\Forms;.\Forms\TitleBar;.\Helpers;.\Custom\WebPImage;.\Custom\PicShow;.\ThirdParty\AudioPlayer\Source;.\ThirdParty\AudioPlayer\Dependencies\PCMAudio;.\ThirdParty\Toast;.\ThirdParty\Input;.\ThirdParty\SVGImage;.\ThirdParty\MfPack;.\Custom\GIFImage;.\Custom\RTFViewer;.\ThirdParty\HashLib;.\ThirdParty\HashLib\src\Base;.\ThirdParty\HashLib\src\Checksum;.\ThirdParty\HashLib\src\Crypto;.\ThirdParty\HashLib\src\Crypto\Blake2BParams;.\ThirdParty\HashLib\src\Crypto\Blake2SParams;.\ThirdParty\HashLib\src\Hash128;.\ThirdParty\HashLib\src\Hash32;.\ThirdParty\HashLib\src\Hash64;.\ThirdParty\HashLib\src\Include;.\ThirdParty\HashLib\src\Interfaces;.\ThirdParty\HashLib\src\Interfaces\IBlake2BParams;.\ThirdParty\HashLib\src\Interfaces\IBlake2SParams;.\ThirdParty\HashLib\src\KDF;.\ThirdParty\HashLib\src\Misc;.\ThirdParty\HashLib\src\NullDigest;.\ThirdParty\HashLib\src\Simd;.\ThirdParty\HashLib\src\Simd\Backend;.\ThirdParty\HashLib\src\Simd\Facade;.\ThirdParty\HashLib\src\Utils;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>.\Fix;.\Forms;.\Forms\TitleBar;.\Helpers;.\Custom\WebPImage;.\Custom\PicShow;.\ThirdParty\AudioPlayer\Source;.\ThirdParty\AudioPlayer\Dependencies\PCMAudio;.\ThirdParty\Toast;.\ThirdParty\Input;.\ThirdParty\SVGImage;.\ThirdParty\MfPack;.\Custom\GIFImage;.\Custom\RTFViewer;.\ThirdParty\HashLib;.\ThirdParty\HashLib\src\Base;.\ThirdParty\HashLib\src\Checksum;.\ThirdParty\HashLib\src\Crypto;.\ThirdParty\HashLib\src\Crypto\Blake2BParams;.\ThirdParty\HashLib\src\Crypto\Blake2SParams;.\ThirdParty\HashLib\src\Hash128;.\ThirdParty\HashLib\src\Hash32;.\ThirdParty\HashLib\src\Hash64;.\ThirdParty\HashLib\src\Include;.\ThirdParty\HashLib\src\Interfaces;.\ThirdParty\HashLib\src\Interfaces\IBlake2BParams;.\ThirdParty\HashLib\src\Interfaces\IBlake2SParams;.\ThirdParty\HashLib\src\KDF;.\ThirdParty\HashLib\src\Misc;.\ThirdParty\HashLib\src\NullDigest;.\ThirdParty\HashLib\src\Simd;.\ThirdParty\HashLib\src\Simd\Backend;.\ThirdParty\HashLib\src\Simd\Facade;.\ThirdParty\HashLib\src\Utils;.\ThirdParty\Markdown4D\Core;.\ThirdParty\Markdown4D\Fmx;.\ThirdParty\Markdown4D\Layout;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <DCC_UsePackage>vclwinx;fmx;emshosting;vclie;bindengine;VCLRESTComponents;emsclient;SVGIconImageListRestClient;vclx;Skia.Package.RTL;bindcompvclwinx;emsedge;bindcompfmx;soapmidas;SVGIconImageListFMX;vclactnband;VclSmp;inet;fmxase;vcltouch;dbrtl;Skia.Package.FMX;fmxdae;CustomIPTransport;vclwinxnav;vcldsnap;RadiantShapesFmx;vcldb;bindcomp;emsserverresource;inetstn;rtl;vcl;adortl;vclimg;emsclientfiredac;tethering;bindcompvcl;dsnap;SVGMagicPackage;fmxobj;bindcompvclsmp;soaprtl;SVGIconImageList;soapserver;$(DCC_UsePackage)</DCC_UsePackage>
@@ -90,19 +90,19 @@
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
         <VerInfo_MajorVer>2026</VerInfo_MajorVer>
-        <VerInfo_Keys>CompanyName=audiofeel;FileDescription=$(MSBuildProjectName)_x86;FileVersion=2026.24.11.0;InternalName=;LegalCopyright=Copyright © 2025 - 2026 audiofeel;LegalTrademarks=$(MSBuildProjectName)  are trademarks of audiofeel;OriginalFilename=;ProgramID=;ProductName=$(MSBuildProjectName);ProductVersion=2026.24.11;Comments=Thank you for using $(MSBuildProjectName)!</VerInfo_Keys>
-        <VerInfo_MinorVer>24</VerInfo_MinorVer>
-        <VerInfo_Release>11</VerInfo_Release>
+        <VerInfo_Keys>CompanyName=audiofeel;FileDescription=$(MSBuildProjectName)_x86;FileVersion=2026.1.12.0;InternalName=;LegalCopyright=Copyright © 2025 - 2026 audiofeel;LegalTrademarks=$(MSBuildProjectName)  are trademarks of audiofeel;OriginalFilename=;ProgramID=;ProductName=$(MSBuildProjectName);ProductVersion=2026.1.12;Comments=Thank you for using $(MSBuildProjectName)!</VerInfo_Keys>
+        <VerInfo_MinorVer>1</VerInfo_MinorVer>
+        <VerInfo_Release>12</VerInfo_Release>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_MajorVer>2026</VerInfo_MajorVer>
-        <VerInfo_MinorVer>24</VerInfo_MinorVer>
+        <VerInfo_MinorVer>1</VerInfo_MinorVer>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=audiofeel;FileDescription=$(MSBuildProjectName)_x64;FileVersion=2026.24.11.0;InternalName=;LegalCopyright=Copyright © 2025 - 2026 audiofeel;LegalTrademarks=$(MSBuildProjectName)  are trademarks of audiofeel;OriginalFilename=;ProgramID=;ProductName=$(MSBuildProjectName);ProductVersion=2026.24.11;Comments=Thank you for using $(MSBuildProjectName)!</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=audiofeel;FileDescription=$(MSBuildProjectName)_x64;FileVersion=2026.1.12.0;InternalName=;LegalCopyright=Copyright © 2025 - 2026 audiofeel;LegalTrademarks=$(MSBuildProjectName)  are trademarks of audiofeel;OriginalFilename=;ProgramID=;ProductName=$(MSBuildProjectName);ProductVersion=2026.1.12;Comments=Thank you for using $(MSBuildProjectName)!</VerInfo_Keys>
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
-        <VerInfo_Release>11</VerInfo_Release>
+        <VerInfo_Release>12</VerInfo_Release>
     </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
@@ -127,6 +127,7 @@
         <DCCReference Include="ThirdParty\FMXBridge.AudioPlayer.pas"/>
         <DCCReference Include="ThirdParty\FMXBridge.HashProc.pas"/>
         <DCCReference Include="ThirdParty\FMXBridge.Input.pas"/>
+        <DCCReference Include="ThirdParty\FMXBridge.Markdown.pas"/>
         <DCCReference Include="ThirdParty\FMXBridge.RadiantShapes.pas"/>
         <DCCReference Include="ThirdParty\FMXBridge.Skia.pas"/>
         <DCCReference Include="ThirdParty\FMXBridge.VideoBackground.pas"/>
@@ -164,6 +165,8 @@
                     <Source Name="MainSource">FMXBridge.dpr</Source>
                 </Source>
                 <Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k370.bpl">Embarcadero C++Builder Office 2000 Servers Package</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp370.bpl">Embarcadero C++Builder Office XP Servers Package</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>

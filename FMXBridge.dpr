@@ -32,6 +32,7 @@ uses
   FMXBridge.AudioPlayer in 'ThirdParty\FMXBridge.AudioPlayer.pas',
   FMXBridge.HashProc in 'ThirdParty\FMXBridge.HashProc.pas',
   FMXBridge.Input in 'ThirdParty\FMXBridge.Input.pas',
+  FMXBridge.Markdown in 'ThirdParty\FMXBridge.Markdown.pas',
   FMXBridge.RadiantShapes in 'ThirdParty\FMXBridge.RadiantShapes.pas',
   {$IFDEF SKIA}
   FMXBridge.Skia in 'ThirdParty\FMXBridge.Skia.pas',
