@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-23-11
+//  Last Updated : 2026-1-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -6825,6 +6825,80 @@ type
 
 function InitInput: FInput;
   external 'InitInput@files:FMXBridge.dll stdcall delayload';
+
+// FMarkdownViewer -------------------------------------------------------------
+type
+  TMarkdownLinkClickEvent = procedure(Sender: TObject; const URL: WideString);
+
+  FMarkdownViewer = interface(IUnknown)
+    '{F3A3A970-9C3A-4C8C-86A1-3B7A627D8A41}'
+    procedure FCreate(FParent: TFmxObject);
+
+    procedure Left(FLeft: Single);
+    procedure Top(FTop: Single);
+    procedure Height(FHeight: Single);
+    procedure Width(FWidth: Single);
+    procedure SetBounds(FLeft, FTop, FWidth, FHeight: Single);
+    procedure Position(X, Y: Single);
+    procedure Align(Al: TAlignLayout);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure SetClipParent(FValue: Boolean);
+    procedure SetClipChildren(FValue: Boolean);
+    procedure BringToFront;
+    procedure SendToBack;
+    procedure SetTag(FTag: Integer);
+
+    procedure Markdown(const AValue: WideString);
+    function GetMarkdown: WideString;
+    procedure AppendMarkdown(const AValue: WideString);
+    procedure LoadFromFile(const AFileName: WideString);
+    procedure Clear;
+
+    procedure DarkMode(AValue: Boolean);
+    procedure Zoom(AValue: Integer);
+    function GetZoom: Integer;
+    procedure ResetZoom;
+    procedure AutoScroll(AValue: Boolean);
+    procedure ScrollOffset(AValue: Single);
+    function GetScrollOffset: Single;
+    function GetContentHeight: Integer;
+
+    procedure AllowRemoteImages(AValue: Boolean);
+    procedure RestrictImagesToDocumentFolder(AValue: Boolean);
+    procedure ImageBaseUrl(const AValue: WideString);
+    procedure MaxImageBytes(AValue: Integer);
+
+    procedure CopyAsMarkdown(AValue: Boolean);
+    procedure SelectAll;
+    procedure ClearSelection;
+    procedure CopySelectionToClipboard;
+    procedure CopySelectionAsMarkdown;
+    function GetSelectedText: WideString;
+    function GetSelectedMarkdown: WideString;
+
+    function FindText(const ANeedle: WideString): Boolean;
+    function FindPrevious(const ANeedle: WideString): Boolean;
+    function FindMatchCount(const ANeedle: WideString): Integer;
+    procedure HighlightMatches(const ANeedle: WideString);
+    procedure ClearHighlights;
+    function ScrollToAnchor(const AAnchor: WideString): Boolean;
+
+    procedure OnLinkClick(Event: TMarkdownLinkClickEvent);
+    procedure Visible(AValue: Boolean);
+    procedure Enabled(AValue: Boolean);
+    procedure SetFocus;
+
+    function GetTag: Integer;
+    function GetLeft: Single;
+    function GetTop: Single;
+    function GetWidth: Single;
+    function GetHeight: Single;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+  end;
+
+function InitMarkdownViewerHandle: FMarkdownViewer;
+  external 'InitMarkdownViewerHandle@files:FMXBridge.dll stdcall delayload';
 
 // FRadiantAlertTriangle -------------------------------------------------------
 type
