@@ -135,16 +135,17 @@ type
     function Handle: TFmxObject; stdcall;
   end;
 
-// =============================================================================
-// Exports
-// =============================================================================
+  // =============================================================================
+  // Exports
+  // =============================================================================
 function InitMarkdownViewerHandle: FMarkdownViewer; stdcall;
 
 implementation
 
 uses
   System.SysUtils, System.Types,
-  Markdown4D.Theme;
+  Markdown4D.Theme,
+  Markdown4D.Extensions.Mermaid.BlockOverride;
 
 function TFMarkdownViewer.GetControl: TMarkdownViewer;
 begin
@@ -165,6 +166,8 @@ begin
     FControl.Free;
     FControl := nil;
   end;
+
+  TMermaidBlockOverride.RegisterOverride;
 
   FControl := TMarkdownViewer.Create(nil);
   FControl.Parent := FParent;
@@ -454,7 +457,6 @@ begin
   Result := TFMarkdownViewer.Create;
 end;
 
-exports
-  InitMarkdownViewerHandle;
+exports InitMarkdownViewerHandle;
 
 end.
