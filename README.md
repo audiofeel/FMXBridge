@@ -52,7 +52,8 @@ Markdown4D отрисовывает документы средствами FMX 
 | --- | --- |
 | `FMXBridge.dpr` | Исходный файл проекта DLL и список подключённых модулей. |
 | `FMXBridge.dproj` | Настройки проекта RAD Studio. |
-| [`Examples/Modules/FMXBridgeHandle.iss`](Examples/Modules/FMXBridgeHandle.iss) | Основные объявления интерфейсов и импортов FMXBridge для Inno Setup / Pascal Script. |
+| [`Examples/Modules/FMXBridgeHandle.iss`](Examples/Modules/FMXBridgeHandle.iss) | Основной файл объявлений интерфейсов и импортов FMXBridge для Inno Setup / Pascal Script. |
+| [`Examples/Files/FMXBridgeHandle.iss`](Examples/Files/FMXBridgeHandle.iss) | Расширенная копия файла объявлений; в текущей версии содержит интерфейс `FMarkdownViewer`. |
 | [`Examples/Skia/Modules/FMXBridgeHandle.iss`](Examples/Skia/Modules/FMXBridgeHandle.iss) | Копия основного файла объявлений для примеров Skia. |
 | [`Examples/Skia/Modules/FMXSkiaHandle.iss`](Examples/Skia/Modules/FMXSkiaHandle.iss) | Дополнительные объявления Skia4Delphi. |
 | `FMX/` | Элементы управления, компоновки, эффекты, графика, мультимедиа, сетевые функции и интерфейсы 3D. |
@@ -85,7 +86,7 @@ Markdown4D отрисовывает документы средствами FMX 
 
 ## Использование из Inno Setup
 
-Для подключения API используйте файл объявлений [`FMXBridgeHandle.iss`](Examples/Modules/FMXBridgeHandle.iss). В скрипте установщика его подключают директивой `#include "Modules\\FMXBridgeHandle.iss"` с учётом расположения самого `.iss`-файла. Для примеров Skia подключаются основной файл объявлений и дополнительный `FMXSkiaHandle.iss`.
+Для подключения API используйте файл объявлений [`FMXBridgeHandle.iss`](Examples/Modules/FMXBridgeHandle.iss). В скрипте установщика его подключают директивой `#include "Modules\\FMXBridgeHandle.iss"` с учётом расположения самого `.iss`-файла. В репозитории также находится расширенная копия [`Examples/Files/FMXBridgeHandle.iss`](Examples/Files/FMXBridgeHandle.iss), в которой добавлено объявление интерфейса `FMarkdownViewer`. Используйте одну копию, соответствующую набору API, не подключайте обе одновременно. Для примеров Skia подключаются основной файл объявлений и дополнительный `FMXSkiaHandle.iss`.
 
 Файл объявлений импортирует функции из `FMXBridge.dll` с отложенной загрузкой. В секции `[Files]` установщика укажите DLL нужной архитектуры и задайте внутреннее имя `FMXBridge.dll` (обычно с флагом `dontcopy`). Разрядность DLL должна соответствовать разрядности процесса Inno Setup. При использовании сплошного сжатия запись DLL рекомендуется располагать ближе к началу секции `[Files]`, чтобы уменьшить задержку при её извлечении.
 
