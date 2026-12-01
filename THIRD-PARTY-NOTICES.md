@@ -104,3 +104,12 @@ SOFTWARE.
 ## License for original FMXBridge code
 
 See the root `LICENSE` file. It applies only to the original code authored by `audiofeel`, subject to the exclusions described above and in this file. No license is granted here for third-party software or components whose terms are controlled by someone else.
+
+### Markdown4D — GDK Software
+
+- Upstream: https://github.com/GDKsoftware/Markdown4D
+- Vendored source: `ThirdParty/Markdown4D/Core/`, `ThirdParty/Markdown4D/Layout/` and `ThirdParty/Markdown4D/Fmx/`.
+- Vendored version: 2.3.1 (from `Markdown4D.Version.pas`).
+- FMXBridge integration: `ThirdParty/FMXBridge.Markdown.pas` adapts the FMX Viewer to the FMXBridge interface API.
+- License: MIT License, Copyright (c) 2026 GDK Software. The full upstream license text is reproduced in the root `LICENSE` under the separate `Third-party license: Markdown4D` section. The vendored Markdown4D source is excluded from the FMXBridge license; the adapter is covered only to the extent that its contents are original code authored by audiofeel.
+
