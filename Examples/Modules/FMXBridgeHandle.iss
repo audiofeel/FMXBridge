@@ -19,6 +19,7 @@ type
   TAlphaColor = Cardinal;
   TGradientStyle = (gsLinear, gsRadial);
   TFmxObject = NativeInt;
+  THeaderClick = procedure(Column: TFmxObject);
   TKeyEventF = procedure(Sender: TObject; var Key: Word; var KeyChar: WideChar;
     Shift: TShiftState);
   TMouseEventF = procedure(Sender: TObject; Button: TMouseButton;
