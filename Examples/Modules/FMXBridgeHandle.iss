@@ -20,6 +20,7 @@ type
   TGradientStyle = (gsLinear, gsRadial);
   TFmxObject = NativeInt;
   THeaderClick = procedure(Column: TFmxObject);
+  TCellClick = procedure(const Column: TFmxObject; const Row: Integer);
   TKeyEventF = procedure(Sender: TObject; var Key: Word; var KeyChar: WideChar;
     Shift: TShiftState);
   TMouseEventF = procedure(Sender: TObject; Button: TMouseButton;
