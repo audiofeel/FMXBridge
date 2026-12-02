@@ -21,6 +21,7 @@ type
   TFmxObject = NativeInt;
   THeaderClick = procedure(Column: TFmxObject);
   TCellClick = procedure(const Column: TFmxObject; const Row: Integer);
+  TColumnMovedEvent = procedure(Column: TFmxObject; FromIndex, ToIndex: Integer);
   TKeyEventF = procedure(Sender: TObject; var Key: Word; var KeyChar: WideChar;
     Shift: TShiftState);
   TMouseEventF = procedure(Sender: TObject; Button: TMouseButton;
