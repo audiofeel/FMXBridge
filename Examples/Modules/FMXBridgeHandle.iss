@@ -24,6 +24,7 @@ type
   TColumnMovedEvent = procedure(Column: TFmxObject; FromIndex, ToIndex: Integer);
   TSelectCell = procedure(Sender: TObject; const ACol, ARow: Integer;
     var CanSelect: Boolean);
+  TOnEditingDone = procedure(Sender: TObject; const ACol, ARow: Integer);
   TKeyEventF = procedure(Sender: TObject; var Key: Word; var KeyChar: WideChar;
     Shift: TShiftState);
   TMouseEventF = procedure(Sender: TObject; Button: TMouseButton;
