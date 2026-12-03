@@ -31,7 +31,7 @@ Markdown4D отрисовывает документы средствами FMX 
 
 В репозитории находятся **55 обычных примеров Inno Setup** в каталоге [`Examples/`](Examples/) и **14 примеров Skia4Delphi** в [`Examples/Skia/`](Examples/Skia/).
 
-Дополнительные файлы и ресурсы для примеров находятся в [`Examples/Files/`](Examples/Files/), включая демонстрационный Markdown-документ [`MarkdownDemo.md`](Examples/Files/Markdown/MarkdownDemo.md).
+Дополнительные файлы и ресурсы для примеров находятся в [`Examples/Files/`](Examples/Files/)
 
 Демонстрационные скрипты — это исходные файлы, а не готовые исполняемые установщики. Для запуска нужен DLL-файл FMXBridge соответствующей архитектуры. Примеры Skia4Delphi могут дополнительно требовать DLL среды выполнения Skia4Delphi; состав зависимостей указан в секции `[Files]` соответствующего скрипта.
 
@@ -58,12 +58,6 @@ Markdown4D отрисовывает документы средствами FMX 
 | `FMX/` | Элементы управления, компоновки, эффекты, графика, мультимедиа, сетевые функции и интерфейсы 3D. |
 | `Forms/` | Формы, элементы заголовка окна и средства интеграции с Windows. |
 | `Custom/` | Пользовательские элементы управления и дополнительные FMX-компоненты. |
-| `Custom/RTFViewer/` | Исходники RTF-парсера, модели документа, обработки изображений и FMX-представления. |
-| `ThirdParty/` | Сторонние исходники, адаптеры и интеграции. |
-| `ThirdParty/Markdown4D/Core/` | Ядро Markdown4D: парсер, AST, расширения и преобразование Markdown. |
-| `ThirdParty/Markdown4D/Layout/` | Layout Engine, темы, обработка изображений и модель Viewer. |
-| `ThirdParty/Markdown4D/Fmx/` | FMX Painter, Viewer и связанные FMX-модули Markdown4D. |
-| `ThirdParty/FMXBridge.Markdown.pas` | Обёртка Markdown Viewer для API FMXBridge. |
 | `Fix/` | Модифицированный исходный код `FMX.Platform.Win.pas`; он сохраняет уведомление Embarcadero и исключён из лицензии FMXBridge. |
 | `Helpers/` | Вспомогательные модули. |
 | `Examples/` | Обычные примеры Inno Setup и ресурсы. |
