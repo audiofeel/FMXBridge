@@ -2787,6 +2787,8 @@ type
     ColumnResize, ColumnMove, ColLines, RowLines, RowSelect, AlwaysShowSelection,
     Tabs, Header, HeaderClick, CancelEditingByDefault, AutoDisplacement);
   TGridOptions = set of TGridOption;
+  TGridDrawState = (Selected, Focused, RowSelected);
+  TGridDrawStates = set of TGridDrawState;
 
   TGridGetValueEvent = procedure(Sender: TObject; const ACol, ARow: Integer;
     var Value: Variant);
@@ -2799,6 +2801,10 @@ type
   TSelectCell = procedure(Sender: TObject; const ACol, ARow: Integer;
     var CanSelect: Boolean);
   TOnEditingDone = procedure(Sender: TObject; const ACol, ARow: Integer);
+  TGridDrawColumnBackgroundEvent = procedure(Sender: TObject;
+    const Column: TFmxObject; const Row: Integer;
+    const State: TGridDrawStates;
+    var FillColor: TAlphaColor; var Handled: Boolean);
 
   FGrid = interface(IUnknown)
     '{879D71EE-EF27-4F1B-BB23-2E10F4DFC9B1}'
@@ -2897,6 +2903,8 @@ type
     procedure SetBitmapCell(ACol, ARow: Integer; const FileName: WideString);
     procedure ClearBitmapCell(ACol, ARow: Integer);
     function HasBitmapCell(ACol, ARow: Integer): Boolean;
+    procedure OnDrawColumnBackground(
+      Event: TGridDrawColumnBackgroundEvent);
   end;
 
 function InitGridHandle: FGrid;
@@ -3000,6 +3008,8 @@ type
     function Handle: TFmxObject;
     function GetCell(ACol, ARow: Integer): WideString;
     procedure SetCell(ACol, ARow: Integer; const Value: WideString);
+    procedure OnDrawColumnBackground(
+      Event: TGridDrawColumnBackgroundEvent);
   end;
 
 function InitStringGridHandle: FStringGrid;
