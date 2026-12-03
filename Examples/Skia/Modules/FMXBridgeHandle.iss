@@ -2925,11 +2925,12 @@ type
     procedure OnResize(Event: TNotifyEvent);
     procedure OnResized(Event: TNotifyEvent);
     function Handle: TFmxObject;
-    procedure SetBitmapCell(ACol, ARow: Integer; const FileName: WideString);
+    procedure SetBitmapCell(ACol, ARow: Integer;
+      const FileName: WideString);
     procedure ClearBitmapCell(ACol, ARow: Integer);
     function HasBitmapCell(ACol, ARow: Integer): Boolean;
-    procedure OnDrawColumnBackground(
-      Event: TGridDrawColumnBackgroundEvent);
+    procedure OnDrawColumnBackground
+      (Event: TGridDrawColumnBackgroundEvent);
     procedure OnDrawColumnCell(Event: TGridDrawColumnCellEvent);
   end;
 
@@ -3034,8 +3035,8 @@ type
     function Handle: TFmxObject;
     function GetCell(ACol, ARow: Integer): WideString;
     procedure SetCell(ACol, ARow: Integer; const Value: WideString);
-    procedure OnDrawColumnBackground(
-      Event: TGridDrawColumnBackgroundEvent);
+    procedure OnDrawColumnBackground
+      (Event: TGridDrawColumnBackgroundEvent);
     procedure OnDrawColumnCell(Event: TGridDrawColumnCellEvent);
   end;
 
