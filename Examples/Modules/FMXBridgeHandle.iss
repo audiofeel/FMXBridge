@@ -2806,6 +2806,31 @@ type
     const State: TGridDrawStates;
     var FillColor: TAlphaColor; var Handled: Boolean);
 
+  FGridCanvas = interface(IUnknown)
+    '{E2C7D03E-A8D9-4B91-8E1E-04BA3B9D2C11}'
+    procedure FillRect(ALeft, ATop, ARight, ABottom: Single;
+      AColor: TAlphaColor; AOpacity: Single);
+    procedure FillEllipse(ALeft, ATop, ARight, ABottom: Single;
+      AColor: TAlphaColor; AOpacity: Single);
+    procedure DrawEllipse(ALeft, ATop, ARight, ABottom: Single;
+      AColor: TAlphaColor; AStrokeWidth, AOpacity: Single);
+    procedure DrawLine(X1, Y1, X2, Y2: Single;
+      AColor: TAlphaColor; AStrokeWidth, AOpacity: Single);
+    procedure FillText(ALeft, ATop, ARight, ABottom: Single;
+      const AText, AFontName: WideString; AFontSize: Single;
+      AColor: TAlphaColor; AHorzAlign, AVertAlign: TTextAlign;
+      AWordWrap: Boolean; AOpacity: Single);
+  end;
+
+function InitGridCanvas: FGridCanvas;
+  external 'InitGridCanvas@files:FMXBridge.dll stdcall delayload';
+
+type
+  TGridDrawColumnCellEvent = procedure(Sender: TObject;
+    const Canvas: FGridCanvas; const Column: TFmxObject;
+    const Left, Top, Right, Bottom: Single; const Row: Integer;
+    const Value: Variant; const State: TGridDrawStates);
+
   FGrid = interface(IUnknown)
     '{879D71EE-EF27-4F1B-BB23-2E10F4DFC9B1}'
     procedure FCreate(FParent: TFmxObject);
@@ -2905,6 +2930,7 @@ type
     function HasBitmapCell(ACol, ARow: Integer): Boolean;
     procedure OnDrawColumnBackground(
       Event: TGridDrawColumnBackgroundEvent);
+    procedure OnDrawColumnCell(Event: TGridDrawColumnCellEvent);
   end;
 
 function InitGridHandle: FGrid;
@@ -3010,6 +3036,7 @@ type
     procedure SetCell(ACol, ARow: Integer; const Value: WideString);
     procedure OnDrawColumnBackground(
       Event: TGridDrawColumnBackgroundEvent);
+    procedure OnDrawColumnCell(Event: TGridDrawColumnCellEvent);
   end;
 
 function InitStringGridHandle: FStringGrid;
