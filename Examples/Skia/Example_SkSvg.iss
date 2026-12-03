@@ -123,7 +123,7 @@ begin
   SkAnimatedPaintBox.InteractWithMouse(True);
 
   SkSvg.FCreate(FormLayer.Handle)
-  SkSvg.SetBounds(490, 76, 350, 350);
+  SkSvg.SetBounds(450, 55, 450, 450);
   SkSvg.LoadSvgFile(ExtractAndLoad('{#SvgFile}'));
 
   Text1.FCreate(FormLayer.Handle);
