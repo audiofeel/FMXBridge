@@ -27,7 +27,7 @@ FMXBridge объединяет следующие группы функций:
 
 ## Примеры
 
-В репозитории находятся **55 обычных примеров Inno Setup** в каталоге [`Examples/`](Examples/) и **14 примеров Skia4Delphi** в [`Examples/Skia/`](Examples/Skia/).
+В репозитории находятся **58 обычных примеров Inno Setup** в каталоге [`Examples/`](Examples/) и **14 примеров Skia4Delphi** в [`Examples/Skia/`](Examples/Skia/).
 
 Дополнительные файлы и ресурсы для примеров находятся в [`Examples/Files/`](Examples/Files/)
 
