@@ -25,8 +25,6 @@ FMXBridge объединяет следующие группы функций:
 - **Уведомления Windows** — Toast-уведомления из текущего процесса Inno Setup.
 - **Дополнительные интеграции** — Skia4Delphi, RadiantShapes, Input и другие подключаемые возможности.
 
-Markdown4D отрисовывает документы средствами FMX Canvas и не использует встроенный браузер. Его исходный код находится в `ThirdParty/Markdown4D/`, а адаптер FMXBridge — в `ThirdParty/FMXBridge.Markdown.pas`.
-
 ## Примеры
 
 В репозитории находятся **55 обычных примеров Inno Setup** в каталоге [`Examples/`](Examples/) и **14 примеров Skia4Delphi** в [`Examples/Skia/`](Examples/Skia/).
