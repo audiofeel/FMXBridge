@@ -4,7 +4,7 @@ unit FMXBridge.Grids;
 interface
 
 uses
-  System.Classes, System.Rtti,
+  System.Classes, System.Types, System.Rtti,
   System.UITypes, System.Generics.Collections,
   FMX.Types, FMX.Graphics, FMX.Grid.Style, FMX.Grid, FMX.ImgList;
 
@@ -18,6 +18,11 @@ type
 
   TGridGetImageIndexEvent = procedure(Column: TFmxObject; const Value: Variant;
     var ImageIndex: Integer) of object;
+
+  TGridDrawColumnBackgroundEvent = procedure(Sender: TObject;
+    const Column: TFmxObject; const Row: Integer;
+    const State: TGridDrawStates;
+    var FillColor: TAlphaColor; var Handled: Boolean) of object;
 
 // =============================================================================
 // FStringColumn
@@ -854,6 +859,8 @@ type
       const FileName: WideString); stdcall;
     procedure ClearBitmapCell(ACol, ARow: Integer); stdcall;
     function HasBitmapCell(ACol, ARow: Integer): Boolean; stdcall;
+    procedure OnDrawColumnBackground(
+      Event: TGridDrawColumnBackgroundEvent); stdcall;
   end;
 
   TFGrid = class(TInterfacedObject, FGrid)
@@ -862,17 +869,19 @@ type
     FOnGetValue: TGridGetValueEvent;
     FOnSetValue: TGridSetValueEvent;
     FCellBitmaps: TObjectDictionary<Int64, TBitmap>;
+    FOnDrawColumnBackground: TGridDrawColumnBackgroundEvent;
     procedure GridGetValue(Sender: TObject; const ACol, ARow: Integer;
       var Value: TValue);
     procedure GridSetValue(Sender: TObject; const ACol, ARow: Integer;
       const Value: TValue);
+    procedure GridDrawColumnBackground(Sender: TObject;
+      const Canvas: TCanvas; const Column: TColumn;
+      const Bounds: TRectF; const Row: Integer;
+      const Value: TValue; const State: TGridDrawStates);
   public
     destructor Destroy; override;
+
     procedure FCreate(FParent: TFmxObject); stdcall;
-    procedure SetBitmapCell(ACol, ARow: Integer;
-      const FileName: WideString); stdcall;
-    procedure ClearBitmapCell(ACol, ARow: Integer); stdcall;
-    function HasBitmapCell(ACol, ARow: Integer): Boolean; stdcall;
     procedure Cursor(FCursor: TCursor); stdcall;
     procedure Left(FLeft: Single); stdcall;
     procedure Top(FTop: Single); stdcall;
@@ -964,6 +973,12 @@ type
     procedure OnResize(Event: TNotifyEvent); stdcall;
     procedure OnResized(Event: TNotifyEvent); stdcall;
     function Handle: TFmxObject; stdcall;
+    procedure SetBitmapCell(ACol, ARow: Integer;
+      const FileName: WideString); stdcall;
+    procedure ClearBitmapCell(ACol, ARow: Integer); stdcall;
+    function HasBitmapCell(ACol, ARow: Integer): Boolean; stdcall;
+    procedure OnDrawColumnBackground(
+      Event: TGridDrawColumnBackgroundEvent); stdcall;
   end;
 
 // =============================================================================
@@ -1065,6 +1080,8 @@ type
     function Handle: TFmxObject; stdcall;
     function GetCell(ACol, ARow: Integer): WideString; stdcall;
     procedure SetCell(ACol, ARow: Integer; const Value: WideString); stdcall;
+    procedure OnDrawColumnBackground(
+      Event: TGridDrawColumnBackgroundEvent); stdcall;
   end;
 
   TFStringGrid = class(TInterfacedObject, FStringGrid)
@@ -1072,10 +1089,15 @@ type
     ControlStringGrid: TStringGrid;
     FOnGetValue: TGridGetValueEvent;
     FOnSetValue: TGridSetValueEvent;
+    FOnDrawColumnBackground: TGridDrawColumnBackgroundEvent;
     procedure GridGetValue(Sender: TObject; const ACol, ARow: Integer;
       var Value: TValue);
     procedure GridSetValue(Sender: TObject; const ACol, ARow: Integer;
       const Value: TValue);
+    procedure GridDrawColumnBackground(Sender: TObject;
+      const Canvas: TCanvas; const Column: TColumn;
+      const Bounds: TRectF; const Row: Integer;
+      const Value: TValue; const State: TGridDrawStates);
   public
     procedure FCreate(FParent: TFmxObject); stdcall;
     procedure Cursor(FCursor: TCursor); stdcall;
@@ -1171,6 +1193,8 @@ type
     function Handle: TFmxObject; stdcall;
     function GetCell(ACol, ARow: Integer): WideString; stdcall;
     procedure SetCell(ACol, ARow: Integer; const Value: WideString); stdcall;
+    procedure OnDrawColumnBackground(
+      Event: TGridDrawColumnBackgroundEvent); stdcall;
   end;
 
 // =============================================================================
@@ -1193,7 +1217,7 @@ function InitStringGridHandle: FStringGrid; stdcall;
 implementation
 
 uses
-  System.Types, System.SysUtils, System.Variants,
+  System.SysUtils, System.Variants,
   FMX.Consts;
 
 // =============================================================================
@@ -2783,6 +2807,9 @@ begin
 
   if Assigned(FOnSetValue) then
     ControlGrid.OnSetValue := GridSetValue;
+
+  if Assigned(FOnDrawColumnBackground) then
+    ControlGrid.OnDrawColumnBackground := GridDrawColumnBackground;
 end;
 
 procedure TFGrid.GridGetValue(Sender: TObject; const ACol, ARow: Integer;
@@ -3363,6 +3390,54 @@ begin
   ControlGrid.OnEditingDone := Event;
 end;
 
+procedure TFGrid.GridDrawColumnBackground(Sender: TObject;
+  const Canvas: TCanvas; const Column: TColumn;
+  const Bounds: TRectF; const Row: Integer;
+  const Value: TValue; const State: TGridDrawStates);
+var
+  FillColor: TAlphaColor;
+  Handled: Boolean;
+  CanvasState: TCanvasSaveState;
+begin
+  if not Assigned(FOnDrawColumnBackground) then
+    Exit;
+
+  FillColor := 0;
+  Handled := False;
+
+  FOnDrawColumnBackground(Sender, TFmxObject(Column), Row,
+    State, FillColor, Handled);
+
+  if not Handled then
+  begin
+    Column.DefaultDrawCell(Canvas, Bounds, Row, Value, State);
+    Exit;
+  end;
+
+  CanvasState := Canvas.SaveState;
+  try
+    Canvas.Fill.Kind := TBrushKind.Solid;
+    Canvas.Fill.Color := FillColor;
+    Canvas.FillRect(Bounds, 1.0);
+  finally
+    Canvas.RestoreState(CanvasState);
+  end;
+end;
+
+procedure TFGrid.OnDrawColumnBackground(
+  Event: TGridDrawColumnBackgroundEvent);
+begin
+  FOnDrawColumnBackground := Event;
+
+  if not Assigned(ControlGrid) then
+    Exit;
+
+  if Assigned(Event) then
+    ControlGrid.OnDrawColumnBackground := GridDrawColumnBackground
+  else
+    ControlGrid.OnDrawColumnBackground := nil;
+end;
+
 procedure TFGrid.OnResize(Event: TNotifyEvent);
 begin
   ControlGrid.OnResize := TNotifyEvent(Event);
@@ -3390,6 +3465,9 @@ begin
     ControlStringGrid.OnGetValue := GridGetValue;
   if Assigned(FOnSetValue) then
     ControlStringGrid.OnSetValue := GridSetValue;
+  if Assigned(FOnDrawColumnBackground) then
+    ControlStringGrid.OnDrawColumnBackground :=
+      GridDrawColumnBackground;
 end;
 
 procedure TFStringGrid.GridGetValue(Sender: TObject; const ACol, ARow: Integer;
@@ -3898,6 +3976,55 @@ end;
 procedure TFStringGrid.OnEditingDone(Event: TOnEditingDone);
 begin
   ControlStringGrid.OnEditingDone := Event;
+end;
+
+procedure TFStringGrid.GridDrawColumnBackground(Sender: TObject;
+  const Canvas: TCanvas; const Column: TColumn;
+  const Bounds: TRectF; const Row: Integer;
+  const Value: TValue; const State: TGridDrawStates);
+var
+  FillColor: TAlphaColor;
+  Handled: Boolean;
+  CanvasState: TCanvasSaveState;
+begin
+  if not Assigned(FOnDrawColumnBackground) then
+    Exit;
+
+  FillColor := 0;
+  Handled := False;
+
+  FOnDrawColumnBackground(Sender, TFmxObject(Column), Row,
+    State, FillColor, Handled);
+
+  if not Handled then
+  begin
+    Column.DefaultDrawCell(Canvas, Bounds, Row, Value, State);
+    Exit;
+  end;
+
+  CanvasState := Canvas.SaveState;
+  try
+    Canvas.Fill.Kind := TBrushKind.Solid;
+    Canvas.Fill.Color := FillColor;
+    Canvas.FillRect(Bounds, 1.0);
+  finally
+    Canvas.RestoreState(CanvasState);
+  end;
+end;
+
+procedure TFStringGrid.OnDrawColumnBackground(
+  Event: TGridDrawColumnBackgroundEvent);
+begin
+  FOnDrawColumnBackground := Event;
+
+  if not Assigned(ControlStringGrid) then
+    Exit;
+
+  if Assigned(Event) then
+    ControlStringGrid.OnDrawColumnBackground :=
+      GridDrawColumnBackground
+  else
+    ControlStringGrid.OnDrawColumnBackground := nil;
 end;
 
 procedure TFStringGrid.OnResize(Event: TNotifyEvent);
