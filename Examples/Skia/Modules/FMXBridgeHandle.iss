@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-1-12
+//  Last Updated : 2026-3-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -2390,6 +2390,620 @@ type
 
 function InitRasterEffect: FRasterEffect;
   external 'InitRasterEffect@files:FMXBridge.dll stdcall delayload';
+
+// FStringColumn ---------------------------------------------------------------
+type
+  FStringColumn = interface(IUnknown)
+    '{B2E6A7D4-1B70-4F4F-9CE8-5BB5E04E5F01}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+  end;
+
+function InitStringColumnHandle: FStringColumn;
+  external 'InitStringColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FProgressColumn -------------------------------------------------------------
+type
+  FProgressColumn = interface(IUnknown)
+    '{A60A4001-9B22-4A66-8A01-000000000001}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure Min(FValue: Single);
+    procedure Max(FValue: Single);
+    function GetMin: Single;
+    function GetMax: Single;
+  end;
+
+function InitProgressColumnHandle: FProgressColumn;
+  external 'InitProgressColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FCheckColumn ----------------------------------------------------------------
+type
+  FCheckColumn = interface(IUnknown)
+    '{A60A4002-9B22-4A66-8A01-000000000002}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+  end;
+
+function InitCheckColumnHandle: FCheckColumn;
+  external 'InitCheckColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FDateTimeColumn -------------------------------------------------------------
+type
+  FDateTimeColumn = interface(IUnknown)
+    '{A60A4003-9B22-4A66-8A01-000000000003}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure Format(const FText: WideString);
+    procedure ShowClearButton(FValue: Boolean);
+    function GetFormat: WideString;
+    function GetShowClearButton: Boolean;
+  end;
+
+function InitDateTimeColumnHandle: FDateTimeColumn;
+  external 'InitDateTimeColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FTimeColumn -----------------------------------------------------------------
+type
+  FTimeColumn = interface(IUnknown)
+    '{A60A4004-9B22-4A66-8A01-000000000004}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure Format(const FText: WideString);
+    procedure ShowClearButton(FValue: Boolean);
+    function GetFormat: WideString;
+    function GetShowClearButton: Boolean;
+  end;
+
+function InitTimeColumnHandle: FTimeColumn;
+  external 'InitTimeColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FPopupColumn ----------------------------------------------------------------
+type
+  FPopupColumn = interface(IUnknown)
+    '{A60A4005-9B22-4A66-8A01-000000000005}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure ItemsClear;
+    procedure ItemsAdd(const FText: WideString);
+    procedure ItemsSet(Index: Integer; const FText: WideString);
+    function ItemsCount: Integer;
+    function ItemsGet(Index: Integer): WideString;
+  end;
+
+function InitPopupColumnHandle: FPopupColumn;
+  external 'InitPopupColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FImageColumn ----------------------------------------------------------------
+type
+  FImageColumn = interface(IUnknown)
+    '{A60A4006-9B22-4A66-8A01-000000000006}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure PreviewSize(FWidth, FHeight: Integer);
+    function GetPreviewWidth: Integer;
+    function GetPreviewHeight: Integer;
+  end;
+
+function InitImageColumnHandle: FImageColumn;
+  external 'InitImageColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FCurrencyColumn -------------------------------------------------------------
+type
+  FCurrencyColumn = interface(IUnknown)
+    '{A60A4007-9B22-4A66-8A01-000000000007}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure DecimalDigits(FValue: Integer);
+    procedure ShowThousandSeparator(FValue: Boolean);
+    function GetDecimalDigits: Integer;
+    function GetShowThousandSeparator: Boolean;
+  end;
+
+function InitCurrencyColumnHandle: FCurrencyColumn;
+  external 'InitCurrencyColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FFloatColumn ----------------------------------------------------------------
+type
+  FFloatColumn = interface(IUnknown)
+    '{A60A4008-9B22-4A66-8A01-000000000008}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure DecimalDigits(FValue: Integer);
+    procedure ShowThousandSeparator(FValue: Boolean);
+    function GetDecimalDigits: Integer;
+    function GetShowThousandSeparator: Boolean;
+  end;
+
+function InitFloatColumnHandle: FFloatColumn;
+  external 'InitFloatColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FIntegerColumn --------------------------------------------------------------
+type
+  FIntegerColumn = interface(IUnknown)
+    '{A60A4009-9B22-4A66-8A01-000000000009}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure DecimalDigits(FValue: Integer);
+    procedure ShowThousandSeparator(FValue: Boolean);
+    function GetDecimalDigits: Integer;
+    function GetShowThousandSeparator: Boolean;
+  end;
+
+function InitIntegerColumnHandle: FIntegerColumn;
+  external 'InitIntegerColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FGlyphColumn ----------------------------------------------------------------
+type
+  TGridGetImageIndexEvent = procedure(Column: TFmxObject;
+    const Value: Variant; var ImageIndex: Integer);
+
+  FGlyphColumn = interface(IUnknown)
+    '{A60A4010-9B22-4A66-8A01-000000000010}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Header(const FText: WideString);
+    procedure Width(FWidth: Single);
+    procedure ReadOnly(FValue: Boolean);
+    procedure Visible(FValue: Boolean);
+    procedure Enabled(FValue: Boolean);
+    procedure HorzAlign(FAlign: TTextAlign);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure SetTag(FTag: Integer);
+    procedure SetHint(const FText: WideString);
+    procedure HeaderStyledSettings(FStyledSettings: TStyledSettings);
+    procedure HeaderFontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure HeaderTextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    function GetHeader: WideString;
+    function GetWidth: Single;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetObject: TFmxObject;
+    function Handle: TFmxObject;
+    procedure Stretch(FValue: Boolean);
+    function GetStretch: Boolean;
+    procedure OnGetImageIndex(Event: TGridGetImageIndexEvent);
+  end;
+
+function InitGlyphColumnHandle: FGlyphColumn;
+  external 'InitGlyphColumnHandle@files:FMXBridge.dll stdcall delayload';
+
+// FGrid -----------------------------------------------------------------------
+type
+  TGridOption = (AlternatingRowBackground, Editing, AlwaysShowEditor,
+    ColumnResize, ColumnMove, ColLines, RowLines, RowSelect, AlwaysShowSelection,
+    Tabs, Header, HeaderClick, CancelEditingByDefault, AutoDisplacement);
+  TGridOptions = set of TGridOption;
+
+  TGridGetValueEvent = procedure(Sender: TObject; const ACol, ARow: Integer;
+    var Value: Variant);
+  TGridSetValueEvent = procedure(Sender: TObject; const ACol, ARow: Integer;
+    const Value: Variant);
+  THeaderClick = procedure(Column: TFmxObject);
+  TCellClick = procedure(const Column: TFmxObject; const Row: Integer);
+  TColumnMovedEvent = procedure(Column: TFmxObject; FromIndex, 
+    ToIndex: Integer);
+  TSelectCell = procedure(Sender: TObject; const ACol, ARow: Integer;
+    var CanSelect: Boolean);
+  TOnEditingDone = procedure(Sender: TObject; const ACol, ARow: Integer);
+
+  FGrid = interface(IUnknown)
+    '{879D71EE-EF27-4F1B-BB23-2E10F4DFC9B1}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Cursor(FCursor: TCursor);
+    procedure Left(FLeft: Single);
+    procedure Top(FTop: Single);
+    procedure Height(FHeight: Single);
+    procedure Width(FWidth: Single);
+    procedure SetBounds(FLeft, FTop, FWidth, FHeight: Single);
+    procedure Position(X, Y: Single);
+    procedure Align(Al: TAlignLayout);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure SetHint(const FText: WideString);
+    procedure SetClipParent(FValue: Boolean);
+    procedure SetClipChildren(FValue: Boolean);
+    procedure BringToFront;
+    procedure SendToBack;
+    procedure SetTag(FTag: Integer);
+    procedure CanFocus(FValue: Boolean);
+    procedure CanParentFocus(FValue: Boolean);
+    procedure ReadOnly(FValue: Boolean);
+    procedure RowCount(FCount: Integer);
+    procedure RowHeight(FHeight: Single);
+    procedure GridOptions(FOptions: TGridOptions);
+    procedure DefaultDrawing(FValue: Boolean);
+    procedure Images(FImgList: IImageList);
+    procedure StyledSettings(FStyledSettings: TStyledSettings);
+    procedure FontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure TextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    procedure FontStyle(FStyle: TFontStyles);
+    procedure Opacity(FOpacity: Single);
+    procedure RotationAngle(FValue: Single);
+    procedure RotationCenter(X, Y: Single);
+    procedure Enabled(FEnabled: Boolean);
+    procedure Visible(FVisible: Boolean);
+    procedure HitTest(FEnabled: Boolean);
+    procedure StyleLookUp(FStyle: WideString);
+    procedure AddColumn(FColumn: TFmxObject);
+    procedure InsertColumn(FIndex: Integer; FColumn: TFmxObject);
+    procedure DeleteColumn(FIndex: Integer);
+    procedure MoveColumn(FOldIndex, FNewIndex: Integer);
+    procedure ClearColumns;
+    procedure SetSelected(FIndex: Integer);
+    procedure SetCol(FIndex: Integer);
+    procedure SetRow(FIndex: Integer);
+    procedure SetTopRow(FIndex: Integer);
+    procedure SetLeftColumn(FIndex: Integer);
+    procedure SelectCell(FCol, FRow: Integer);
+    procedure SelectColumn(FCol: Integer);
+    procedure SelectRow(FRow: Integer);
+    procedure SetTopLeft(FCol, FRow: Integer);
+    procedure ScrollToSelectedCell;
+    procedure EditorMode(FValue: Boolean);
+    procedure BeginUpdate;
+    procedure EndUpdate;
+    function ColumnCount: Integer;
+    function GetColumn(FIndex: Integer): TFmxObject;
+    function GetRowCount: Integer;
+    function GetRowHeight: Single;
+    function GetGridOptions: TGridOptions;
+    function GetSelected: Integer;
+    function GetCol: Integer;
+    function GetRow: Integer;
+    function GetTopRow: Integer;
+    function GetBottomRow: Integer;
+    function GetLeftColumn: Integer;
+    function GetRightColumn: Integer;
+    function GetVisibleColumnCount: Integer;
+    function GetVisibleRows: Integer;
+    function CanEdit: Boolean;
+    function IsEditorMode: Boolean;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetTag: Integer;
+    function GetLeft: Single;
+    function GetTop: Single;
+    function GetHeight: Single;
+    function GetWidth: Single;
+    function GetObject: TFmxObject;
+    procedure OnGetValue(Event: TGridGetValueEvent);
+    procedure OnSetValue(Event: TGridSetValueEvent);
+    procedure OnHeaderClick(Event: THeaderClick);
+    procedure OnCellClick(Event: TCellClick);
+    procedure OnCellDblClick(Event: TCellClick);
+    procedure OnColumnMoved(Event: TColumnMovedEvent);
+    procedure OnSelectCell(Event: TSelectCell);
+    procedure OnSelChanged(Event: TNotifyEvent);
+    procedure OnEditingDone(Event: TOnEditingDone);
+    procedure OnResize(Event: TNotifyEvent);
+    procedure OnResized(Event: TNotifyEvent);
+    function Handle: TFmxObject;
+    procedure SetBitmapCell(ACol, ARow: Integer; const FileName: WideString);
+    procedure ClearBitmapCell(ACol, ARow: Integer);
+    function HasBitmapCell(ACol, ARow: Integer): Boolean;
+  end;
+
+function InitGridHandle: FGrid;
+  external 'InitGridHandle@files:FMXBridge.dll stdcall delayload';
+
+// FStringGrid -----------------------------------------------------------------
+type
+  FStringGrid = interface(IUnknown)
+    '{6F6C0E42-A1F6-4D93-AB21-8F27E4C3B970}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Cursor(FCursor: TCursor);
+    procedure Left(FLeft: Single);
+    procedure Top(FTop: Single);
+    procedure Height(FHeight: Single);
+    procedure Width(FWidth: Single);
+    procedure SetBounds(FLeft, FTop, FWidth, FHeight: Single);
+    procedure Position(X, Y: Single);
+    procedure Align(Al: TAlignLayout);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure SetHint(const FText: WideString);
+    procedure SetClipParent(FValue: Boolean);
+    procedure SetClipChildren(FValue: Boolean);
+    procedure BringToFront;
+    procedure SendToBack;
+    procedure SetTag(FTag: Integer);
+    procedure CanFocus(FValue: Boolean);
+    procedure CanParentFocus(FValue: Boolean);
+    procedure ReadOnly(FValue: Boolean);
+    procedure RowCount(FCount: Integer);
+    procedure RowHeight(FHeight: Single);
+    procedure GridOptions(FOptions: TGridOptions);
+    procedure DefaultDrawing(FValue: Boolean);
+    procedure Images(FImgList: IImageList);
+    procedure StyledSettings(FStyledSettings: TStyledSettings);
+    procedure FontSetting(const FontName: WideString; FontSize: Single;
+      FontColor: TAlphaColor);
+    procedure TextSetting(FWordWrap: Boolean;
+      FHorzAlign, FVertAlign: TTextAlign);
+    procedure FontStyle(FStyle: TFontStyles);
+    procedure Opacity(FOpacity: Single);
+    procedure RotationAngle(FValue: Single);
+    procedure RotationCenter(X, Y: Single);
+    procedure Enabled(FEnabled: Boolean);
+    procedure Visible(FVisible: Boolean);
+    procedure HitTest(FEnabled: Boolean);
+    procedure StyleLookUp(FStyle: WideString);
+    procedure AddColumn(FColumn: TFmxObject);
+    procedure InsertColumn(FIndex: Integer; FColumn: TFmxObject);
+    procedure DeleteColumn(FIndex: Integer);
+    procedure MoveColumn(FOldIndex, FNewIndex: Integer);
+    procedure ClearColumns;
+    procedure SetSelected(FIndex: Integer);
+    procedure SetCol(FIndex: Integer);
+    procedure SetRow(FIndex: Integer);
+    procedure SetTopRow(FIndex: Integer);
+    procedure SetLeftColumn(FIndex: Integer);
+    procedure SelectCell(FCol, FRow: Integer);
+    procedure SelectColumn(FCol: Integer);
+    procedure SelectRow(FRow: Integer);
+    procedure SetTopLeft(FCol, FRow: Integer);
+    procedure ScrollToSelectedCell;
+    procedure EditorMode(FValue: Boolean);
+    procedure BeginUpdate;
+    procedure EndUpdate;
+    function ColumnCount: Integer;
+    function GetColumn(FIndex: Integer): TFmxObject;
+    function GetRowCount: Integer;
+    function GetRowHeight: Single;
+    function GetGridOptions: TGridOptions;
+    function GetSelected: Integer;
+    function GetCol: Integer;
+    function GetRow: Integer;
+    function GetTopRow: Integer;
+    function GetBottomRow: Integer;
+    function GetLeftColumn: Integer;
+    function GetRightColumn: Integer;
+    function GetVisibleColumnCount: Integer;
+    function GetVisibleRows: Integer;
+    function CanEdit: Boolean;
+    function IsEditorMode: Boolean;
+    function IsReadOnly: Boolean;
+    function IsVisible: Boolean;
+    function GetTag: Integer;
+    function GetLeft: Single;
+    function GetTop: Single;
+    function GetHeight: Single;
+    function GetWidth: Single;
+    function GetObject: TFmxObject;
+    procedure OnGetValue(Event: TGridGetValueEvent);
+    procedure OnSetValue(Event: TGridSetValueEvent);
+    procedure OnHeaderClick(Event: THeaderClick);
+    procedure OnCellClick(Event: TCellClick);
+    procedure OnCellDblClick(Event: TCellClick);
+    procedure OnColumnMoved(Event: TColumnMovedEvent);
+    procedure OnSelectCell(Event: TSelectCell);
+    procedure OnSelChanged(Event: TNotifyEvent);
+    procedure OnEditingDone(Event: TOnEditingDone);
+    procedure OnResize(Event: TNotifyEvent);
+    procedure OnResized(Event: TNotifyEvent);
+    function Handle: TFmxObject;
+    function GetCell(ACol, ARow: Integer): WideString;
+    procedure SetCell(ACol, ARow: Integer; const Value: WideString);
+  end;
+
+function InitStringGridHandle: FStringGrid;
+  external 'InitStringGridHandle@files:FMXBridge.dll stdcall delayload';
 
 // FLayout ---------------------------------------------------------------------
 type
