@@ -2391,6 +2391,120 @@ type
 function InitRasterEffect: FRasterEffect;
   external 'InitRasterEffect@files:FMXBridge.dll stdcall delayload';
 
+
+type
+  TGridDrawState = (Selected, Focused, RowSelected);
+  TGridDrawStates = set of TGridDrawState;
+
+  TGridCellEvent = procedure(Sender: TObject; const ACol, ARow: Integer);
+  TGridDrawColumnCellEvent = procedure(Sender: TObject;
+    const ACol, ARow: Integer; const AValue: WideString;
+    ALeft, ATop, ARight, ABottom: Single; AState: TGridDrawStates);
+
+  FStringGrid = interface(IUnknown)
+    '{E4EED6A7-6FE6-4D9C-9707-99367B6C7AB5}'
+    procedure FCreate(FParent: TFmxObject);
+    procedure Cursor(FCursor: TCursor);
+    procedure Left(FLeft: Single);
+    procedure Top(FTop: Single);
+    procedure Height(FHeight: Single);
+    procedure Width(FWidth: Single);
+    procedure SetBounds(FLeft, FTop, FWidth, FHeight: Single);
+    procedure Position(X, Y: Single);
+    procedure Align(Al: TAlignLayout);
+    procedure Margins(FLeft, FTop, FRight, FBottom: Single);
+    procedure Padding(FLeft, FTop, FRight, FBottom: Single);
+    procedure SetHint(const FText: WideString);
+    procedure SetClipParent(FValue: Boolean);
+    procedure SetClipChildren(FValue: Boolean);
+    procedure BringToFront;
+    procedure SendToBack;
+    procedure SetTag(FTag: Integer);
+    procedure CanFocus(FValue: Boolean);
+    procedure SetFocus;
+    procedure RowCount(FCount: Integer);
+    procedure RowHeight(FHeight: Single);
+    procedure ClearColumns;
+    procedure SetColumnHeader(FIndex: Integer;
+      const FHeader: WideString);
+    procedure SetColumnWidth(FIndex: Integer; FWidth: Single);
+    procedure SetCell(FCol, FRow: Integer; const FText: WideString);
+    procedure SelectCell(FCol, FRow: Integer);
+    procedure ReadOnly(FValue: Boolean);
+    procedure RowSelect(FValue: Boolean);
+    procedure AlwaysShowSelection(FValue: Boolean);
+    procedure ShowHeader(FValue: Boolean);
+    procedure AllowColumnResize(FValue: Boolean);
+    procedure AllowColumnMove(FValue: Boolean);
+    procedure BeginUpdate;
+    procedure EndUpdate;
+    procedure SetColumnReadOnly(FIndex: Integer; FValue: Boolean);
+    procedure SetProgressRange(FIndex: Integer; FMin, FMax: Single);
+    procedure AddPopupItem(FIndex: Integer; const FText: WideString);
+    procedure ClearPopupItems(FIndex: Integer);
+    procedure SetGlyphCell(FCol, FRow, FImageIndex: Integer);
+    procedure AlternatingRowBackground(FValue: Boolean);
+    procedure ColLines(FValue: Boolean);
+    procedure RowLines(FValue: Boolean);
+    procedure ColumnMove(FValue: Boolean);
+    procedure ColumnResize(FValue: Boolean);
+    procedure ColumnWidth(FCol: Integer; FWidth: Single);
+    procedure ColumnHeader(FCol: Integer; const FText: WideString);
+    procedure ColumnReadOnly(FCol: Integer; FValue: Boolean);
+    procedure SetCellColor(ACol, ARow: Integer; AColor: TAlphaColor);
+    procedure ClearCellColor(ACol, ARow: Integer);
+    procedure SetNumberFormat(FIndex, FDecimalDigits: Integer;
+      FShowThousandSeparator: Boolean);
+    procedure CanvasFillRect(ALeft, ATop, ARight, ABottom: Single;
+      AColor: TAlphaColor);
+    procedure CanvasDrawLine(X1, Y1, X2, Y2: Single; AColor: TAlphaColor;
+      AWidth: Single);
+    procedure CanvasDrawRect(ALeft, ATop, ARight, ABottom: Single;
+      AColor: TAlphaColor; AWidth: Single);
+    procedure RotationAngle(FValue: Single);
+    procedure RotationCenter(X, Y: Single);
+    procedure Opacity(FOpacity: Single);
+    procedure Enabled(FEnabled: Boolean);
+    procedure Visible(FVisible: Boolean);
+    procedure HitTest(FEnabled: Boolean);
+    procedure StyleLookUp(FStyle: WideString);
+    function GetRowCount: Integer;
+    function GetRowHeight: Single;
+    function AddColumn(const FHeader: WideString; FWidth: Single)
+      : Integer;
+    function GetColumnCount: Integer;
+    function GetColumnHeader(FIndex: Integer): WideString;
+    function GetColumnWidth(FIndex: Integer): Single;
+    function GetCell(FCol, FRow: Integer): WideString;
+    function GetCol: Integer;
+    function GetRow: Integer;
+    function CanEdit: Boolean;
+    function AddTypedColumn(FKind: Integer; const FHeader: WideString;
+      FWidth: Single): Integer;
+    function AddImageFromFile(const FFileName: WideString): Integer;
+    function IsVisible: Boolean;
+    function GetTag: Integer;
+    function GetLeft: Single;
+    function GetTop: Single;
+    function GetHeight: Single;
+    function GetWidth: Single;
+    function GetObject: TFmxObject;
+    procedure OnClick(Event: TNotifyEvent);
+    procedure OnMouseDown(Event: TMouseEventF);
+    procedure OnMouseEnter(Event: TNotifyEvent);
+    procedure OnMouseLeave(Event: TNotifyEvent);
+    procedure OnMouseUp(Event: TMouseEventF);
+    procedure OnSelChanged(Event: TNotifyEvent);
+    procedure OnCellClick(Event: TGridCellEvent);
+    procedure OnCellDblClick(Event: TGridCellEvent);
+    procedure OnEditingDone(Event: TGridCellEvent);
+    procedure OnDrawColumnCell(Event: TGridDrawColumnCellEvent);
+    function Handle: TFmxObject;
+  end;
+
+function InitStringGridHandle: FStringGrid;
+  external 'InitStringGridHandle@files:FMXBridge.dll stdcall delayload';
+
 // FLayout ---------------------------------------------------------------------
 type
   FLayout = interface(IUnknown)
