@@ -23,6 +23,7 @@ uses
   FMXBridge.CommonControls in 'FMX\FMXBridge.CommonControls.pas',
   FMXBridge.Dialogs in 'FMX\FMXBridge.Dialogs.pas',
   FMXBridge.Effects in 'FMX\FMXBridge.Effects.pas',
+  FMXBridge.Grids in 'FMX\FMXBridge.Grids.pas',
   FMXBridge.Layouts in 'FMX\FMXBridge.Layouts.pas',
   FMXBridge.Net in 'FMX\FMXBridge.Net.pas',
   FMXBridge.Shapes in 'FMX\FMXBridge.Shapes.pas',
