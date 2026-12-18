@@ -3,17 +3,12 @@ AppName=FMXBridge_SkiaShowcase
 AppVersion=1.0
 CreateAppDir=no
 SetupIconFile=Files\setup.ico
-//SetupArchitecture=x64
+SetupArchitecture=x64
 Compression=zip
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\sk4d_x64.dll";      DestName: "sk4d.dll";      Flags: dontcopy
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\sk4d_x86.dll";      DestName: "sk4d.dll";      Flags: dontcopy
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\sk4d.dll"; Flags: dontcopy
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\setup.ico"; Flags: dontcopy
 
