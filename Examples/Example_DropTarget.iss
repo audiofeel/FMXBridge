@@ -15,11 +15,7 @@ ExitFormYesButton=ОК
 ExitFormNoButton=Отмена
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\setup.ico"; Flags: dontcopy
 Source: "Files\Styles\DarkStyle.fsf"; Flags: dontcopy
@@ -48,6 +44,8 @@ var
   FormBackBtn       : FButton;
   FormNextBtn       : FButton;
   FormCancelBtn     : FButton;
+
+  ColorUtils        : FColorUtils;
 
   ExitForm          : FMsgForm;
   ExitFormTitleBar  : FWinTitleBar;
@@ -79,6 +77,8 @@ begin
   FormBackBtn       := InitButtonHandle;
   FormNextBtn       := InitButtonHandle;
   FormCancelBtn     := InitButtonHandle;
+
+  ColorUtils        := InitColorUtils;
 
   ExitForm          := InitMsgFormHandle;
   ExitFormTitleBar  := InitWinTitleBarHandle;
@@ -141,13 +141,13 @@ begin
   FormLayer.Align(Client);
 
   TitleBar.FCreate(FormLayer.Handle, True);
-  TitleBar.SetColor(ColorSetOpacity($FF000000, 0.1));
+  TitleBar.SetColor(ColorUtils.SetOpacity($FF000000, 0.1));
   TitleBar.MinimizeBtnOnClick(@CommonOnClick);
   TitleBar.CloseBtnOnClick(@CommonOnClick);
 
   RectStyle.FCreate(FormLayer.Handle);
   RectStyle.SetBounds(15, 55, 171, 86);
-  RectStyle.FillColor(ColorSetOpacity($FF000000, 0.1));
+  RectStyle.FillColor(ColorUtils.SetOpacity($FF000000, 0.1));
   RectStyle.StrokeColor($80777777);
   RectStyle.StrokeSetting(0.5, scRound, sdSolid, sjMiter);
   RectStyle.CornerStyle(7, 7, [tcTopLeft, tcTopRight, tcBottomLeft, tcBottomRight], ctRound);
@@ -177,7 +177,7 @@ begin
 
   PageRect.FCreate(FormLayer.Handle);
   PageRect.SetBounds(198, 55, 501, 383);
-  PageRect.FillColor(ColorSetOpacity($FF000000, 0.1));
+  PageRect.FillColor(ColorUtils.SetOpacity($FF000000, 0.1));
   PageRect.StrokeColor($80777777);
   PageRect.StrokeSetting(0.5, scRound, sdSolid, sjMiter);
   PageRect.CornerStyle(7, 7, [tcTopLeft], ctRound);

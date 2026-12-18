@@ -16,11 +16,7 @@ ExitFormYesButton=ОК
 ExitFormNoButton=Отмена
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\setup.ico"; Flags: dontcopy
 Source: "Files\UWP\*"; Flags: dontcopy
@@ -99,7 +95,7 @@ end;
 
 procedure FMXDesigning;
 begin
-  FMXForm.FCreateBlurForm(WizardForm.Handle, ColorSetOpacity($FF000000, 0.56), True);
+  FMXForm.FCreateBlurForm(WizardForm.Handle, $80000000, True);
 
   FormLayer.FCreate(FMXForm.Handle);
   FormLayer.Align(Client);
@@ -131,7 +127,7 @@ begin
   UWPTiles.TileOnClick(Tile[7], @CommonOnClick);
   UWPTiles.TileFillColor(Tile[8], $80000000);
 
-  ExitForm.FCreateBlurForm(FMXForm.HandleHWND, ColorSetOpacity($FF000000, 0.56), True);
+  ExitForm.FCreateBlurForm(FMXForm.HandleHWND, $80000000, True);
   ExitForm.Caption(CustomMessage('ExitForm'));
   ExitForm.Height(210);
   ExitForm.Width(500);

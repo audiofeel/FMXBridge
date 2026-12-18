@@ -18,13 +18,8 @@ ExitFormYesButton=ОК
 ExitFormNoButton=Отмена
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; DestDir: "{tmp}"; Flags: dontcopy
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; DestDir: "{app}\Uninstall"
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; DestDir: "{tmp}"; Flags: dontcopy
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; DestDir: "{app}\Uninstall";
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
+Source: "Modules\FMXBridge.dll"; DestDir: "{app}\Uninstall"
 
 Source: "Files\Styles\Transparent.fsf"; DestDir: "{tmp}"; Flags: dontcopy
 Source: "Files\Styles\Transparent.fsf"; DestDir: "{app}\Uninstall"

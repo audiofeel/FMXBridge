@@ -14,11 +14,7 @@ ExitFormYesButton=ОК
 ExitFormNoButton=Отмена
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\Images\wallpapers??.jpg"; Flags: dontcopy
 Source: "Files\setup.ico"; Flags: dontcopy
@@ -89,6 +85,9 @@ procedure CommonOnClick(Sender: TObject);
 begin
   case Sender of
 
+    TObject(TitleBar.GetObjectMinBtn):
+      FMXForm.Minimize;
+
     TObject(TitleBar.GetObjectCloseBtn):
       ExitForm.Show;
 
@@ -129,6 +128,7 @@ begin
 
   TitleBar.FCreate(FormLayer.Handle, True);
   TitleBar.SetColor($FF0E192B);
+  TitleBar.MinimizeBtnOnClick(@CommonOnClick);
   TitleBar.CloseBtnOnClick(@CommonOnClick);
 
   SlideShow.FCreate(FormLayer.Handle);

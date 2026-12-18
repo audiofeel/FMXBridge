@@ -1,5 +1,4 @@
 [Setup]
-AppId={{C673EC79-6BD6-4965-A991-084DE16DEB25}
 AppName=FMXBridge_WindowsToast
 AppVersion=1.0
 CreateAppDir=no
@@ -8,11 +7,7 @@ SetupArchitecture=x64
 Compression=zip
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\Styles\ChangeAccentColor.style"; Flags: dontcopy
 Source: "Files\Toast\*"; Flags: dontcopy

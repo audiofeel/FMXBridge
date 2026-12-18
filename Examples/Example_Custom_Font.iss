@@ -23,11 +23,7 @@ ExitFormYesButton=ОК
 ExitFormNoButton=Отмена
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\setup.ico"; Flags: dontcopy
 Source: "Files\Styles\DarkStyle.fsf"; Flags: dontcopy

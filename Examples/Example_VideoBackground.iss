@@ -8,11 +8,7 @@ SetupArchitecture=x64
 Compression=zip
 
 [Files]
-#if SetupSetting("SetupArchitecture") == "x64"
-  Source: "Modules\FMXBridge_x64.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#else
-  Source: "Modules\FMXBridge_x86.dll"; DestName: "FMXBridge.dll"; Flags: dontcopy
-#endif
+Source: "Modules\FMXBridge.dll"; Flags: dontcopy
 
 Source: "Files\setup.ico"; Flags: dontcopy
 Source: "Files\Styles\DarkStyle.fsf"; Flags: dontcopy
@@ -179,6 +175,7 @@ begin
   VideoBackground.MaxOutputSize(960, 540);
   VideoBackground.Volume(0.7);
   VideoBackground.SendToBack;
+  VideoBackground.Play;
 
   // Bottom floating control panel
   ControlPanel.FCreate(FormLayer.Handle);
@@ -236,5 +233,5 @@ begin
   FMXDesigning;
   FMXForm.Show;
 
-  VideoBackground.Play;
+
 end;
