@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-4-12
+//  Last Updated : 2026-18-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -2391,7 +2391,7 @@ type
 function InitRasterEffect: FRasterEffect;
   external 'InitRasterEffect@files:FMXBridge.dll stdcall delayload';
 
-
+// FStringGrid -----------------------------------------------------------------
 type
   TGridDrawState = (Selected, Focused, RowSelected);
   TGridDrawStates = set of TGridDrawState;
@@ -9465,6 +9465,64 @@ type
 
 function InitBlurRectangleHandle: FBlurRectangle;
   external 'InitBlurRectangleHandle@files:FMXBridge.dll stdcall delayload';
+
+// FAExtract -------------------------------------------------------------------
+type
+  TFAExtractProgress = record
+    State: Integer;
+    Stage: Integer;
+    ArchiveIndex: Integer;
+    ArchiveCount: Integer;
+    TotalFiles: Int64;
+    TotalBytes: Int64;
+    ProcessedBytes: Int64;
+    ArchiveBytes: Int64;
+    ArchiveWritten: Int64;
+    OverallPercent: Extended;
+    ArchivePercent: Extended;
+    CurrentSpeedBytesPerSec: Extended;
+    AverageSpeedBytesPerSec: Extended;
+    RemainingSeconds: Int64;
+    ProcessedFiles: Int64;
+    ArchiveFileCount: Int64;
+    ArchiveProcessedFiles: Int64;
+  end;
+
+  TFAExtractArchiveInfo = record
+    OriginalSize: Int64;
+    CompressedSize: Int64;
+    FileCount: Int64;
+  end;
+
+  TFAExtractProgressEvent = procedure;
+
+  FFAExtract = interface(IUnknown)
+    '{3C62957E-BC3C-4B88-A87E-CF81C955B1F6}'
+    function AddArchive(const ArchiveName, Password: WideString): Integer;
+    function ClearArchives: Integer;
+    function GetArchiveCount: Integer;
+    function ExtractAll(const OutputDirectory: WideString;
+      Callback: TFAExtractProgressEvent): Integer;
+    function GetProgress(var Progress: TFAExtractProgress): Integer;
+    function GetCurrentArchive: WideString;
+    function GetCurrentFile: WideString;
+    function GetState: Integer;
+    function GetErrorCode: Integer;
+    function GetErrorMessage: WideString;
+    function GetVersion: WideString;
+    procedure Cancel;
+    procedure Shutdown;
+    procedure Pause;
+    procedure Resume;
+    function IsPaused: Boolean;
+    function GetArchiveInfo(Index: Integer;
+      var Info: TFAExtractArchiveInfo): Integer;
+    function AddArchiveFolder(const ArchiveName, Password,
+      FolderInArchive: WideString): Integer;
+  end;
+
+function InitFAExtract: FFAExtract;
+  external 'InitFAExtract@files:FMXBridge.dll stdcall delayload';
 
 // FGIFImage -------------------------------------------------------------------
 type

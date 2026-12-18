@@ -1,10 +1,13 @@
 
 // =============================================================================
 //  FMXSkia Handle
-//  Last Updated : 2026-14-11
+//  Last Updated : 2026-15-11
 // =============================================================================
 
 [Code]
+
+procedure sk4d_graphics_init();
+  external 'sk4d_graphics_init@files:sk4d.dll cdecl';
 
 type
 // =============================================================================
@@ -62,8 +65,10 @@ type
   TSkBlurStyle = (skbsNormal, skbsSolid, skbsOuter, skbsInner);
 
 // =============================================================================
-// FSkLabelFontStyle
+// FMX SKIA
 // =============================================================================
+
+// FSkLabelFontStyle -----------------------------------------------------------
 type
   FSkLabelFontStyle = interface(IUnknown)
     '{4B68DB89-ADBB-4821-82D6-5C0F910C864D}'
@@ -83,9 +88,10 @@ type
     procedure OnClick(Event: TNotifyEvent);
   end;
 
-// =============================================================================
-// FSkLabel
-// =============================================================================
+function InitSkLabelFontStyle: FSkLabelFontStyle;
+  external 'InitSkLabelFontStyle@files:FMXBridge.dll stdcall delayload';
+
+// FSkLabel --------------------------------------------------------------------
 type
   FSkLabel = interface(IUnknown)
     '{2F250C9A-76B5-4FB9-A45A-724C95F7885D}'
@@ -137,9 +143,10 @@ type
     function Handle: TFmxObject;
   end;
 
-// =============================================================================
-// FSkAnimatedPaintBox
-// =============================================================================
+function InitSkLabel: FSkLabel;
+  external 'InitSkLabel@files:FMXBridge.dll stdcall delayload';
+
+// FSkAnimatedPaintBox ---------------------------------------------------------
 type
   FSkAnimatedPaintBox = interface(IUnknown)
     '{A0B81E31-DBD3-42E4-87BB-5429874F354B}'
@@ -203,9 +210,10 @@ type
     function Handle: TFmxObject;
   end;
 
-// =============================================================================
-// FSkAnimatedImage
-// =============================================================================
+function InitSkAnimatedPaintBox: FSkAnimatedPaintBox;
+  external 'InitSkAnimatedPaintBox@files:FMXBridge.dll stdcall delayload';
+
+// FSkAnimatedImage ------------------------------------------------------------
 type
   FSkAnimatedImage = interface(IUnknown)
     '{715AEC8C-29A9-4E00-A76D-5DAF2DE2150B}'
@@ -254,9 +262,10 @@ type
     function Handle: TFmxObject;
   end;
 
-// =============================================================================
-// FSkSvg
-// =============================================================================
+function InitSkAnimatedImage: FSkAnimatedImage;
+  external 'InitSkAnimatedImage@files:FMXBridge.dll stdcall delayload';
+
+// FSkSvg ----------------------------------------------------------------------
 type
   FSkSvg = interface(IUnknown)
     '{F446CEE9-B714-4101-91D0-4606198A9931}'
@@ -302,9 +311,10 @@ type
     function Handle: TFmxObject;
   end;
 
-// =============================================================================
-// FSkPaint
-// =============================================================================
+function InitSkSvg: FSkSvg;
+  external 'InitSkSvg@files:FMXBridge.dll stdcall delayload';
+
+// FSkPaint --------------------------------------------------------------------
 type
   FSkPaint = interface(IUnknown)
     '{C49BB164-B684-4826-88F9-669470C0C0F9}'
@@ -327,9 +337,10 @@ type
     function Handle: NativeInt;
   end;
 
-// ==================================================
-// FSkPaintBox
-// ==================================================
+function InitSkPaint: FSkPaint;
+  external 'InitSkPaint@files:FMXBridge.dll stdcall delayload';
+
+// FSkPaintBox -----------------------------------------------------------------
 type
   FSkPaintBox = Interface(IUnknown)
     '{2D32408F-B123-47FE-BCEE-973C0A2D0C49}'
@@ -392,9 +403,10 @@ type
     function Handle: TFmxObject;
   end;
 
-// =============================================================================
-// FSkShader
-// =============================================================================
+function InitSkPaintBox: FSkPaintBox;
+  external 'InitSkPaintBox@files:FMXBridge.dll stdcall delayload';
+
+// FSkShader -------------------------------------------------------------------
 type
   FSkShader = interface(IUnknown)
     '{88042197-8BFB-4701-A9D4-27E892714B75}'
@@ -413,9 +425,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkPathBuilder
-// =============================================================================
+function InitSkShader: FSkShader;
+  external 'InitSkShader@files:FMXBridge.dll stdcall delayload';
+
+// FSkPathBuilder --------------------------------------------------------------
 type
   FSkPathBuilder = Interface(IUnknown)
     '{9ADEEE45-6086-49DD-AFC0-823EC5BE5018}'
@@ -452,9 +465,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkRoundRect
-// =============================================================================
+function InitSkPathBuilder: FSkPathBuilder;
+  external 'InitSkPathBuilder@files:FMXBridge.dll stdcall delayload';
+
+// FSkRoundRect ----------------------------------------------------------------
 type
   FSkRoundRect = Interface(IUnknown)
     '{2FFC738F-D78B-40E8-B33A-46C6F71400E1}'
@@ -469,9 +483,10 @@ type
     function Handle: NativeInt;
   end;
 
-// ==================================================
-// FSkImage
-// ==================================================
+function InitSkRoundRect: FSkRoundRect;
+  external 'InitSkRoundRect@files:FMXBridge.dll stdcall delayload';
+
+// FSkImage --------------------------------------------------------------------
 type
   FSkImage = Interface(IUnknown)
     '{0703E29B-6813-4160-BF53-34AB4B1B33AC}'
@@ -492,9 +507,10 @@ type
     function Handle: NativeInt;
   end;
 
-// ==================================================
-// FSkTypeface
-// ==================================================
+function InitSkImage: FSkImage;
+  external 'InitSkImage@files:FMXBridge.dll stdcall delayload';
+
+// FSkTypeface -----------------------------------------------------------------
 type
   FSkTypeface = Interface(IUnknown)
     '{BF34108B-AEF1-4674-BF85-D4397E2CF0A0}'
@@ -506,9 +522,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkFont
-// =============================================================================
+function InitSkTypeface: FSkTypeface;
+  external 'InitSkTypeface@files:FMXBridge.dll stdcall delayload';
+
+// FSkFont ---------------------------------------------------------------------
 type
   FSkFont = Interface(IUnknown)
     '{F7B8C6F7-EB2C-42C8-9C39-5293AE7F5ADF}'
@@ -527,9 +544,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkTextBlob
-// =============================================================================
+function InitSkFont: FSkFont;
+  external 'InitSkFont@files:FMXBridge.dll stdcall delayload';
+
+// FSkTextBlob -----------------------------------------------------------------
 type
   FSkTextBlob = Interface(IUnknown)
     '{990380E1-26C6-4A82-BE65-272C639A2507}'
@@ -537,9 +555,10 @@ type
     function Handle: NativeInt;
   end;
 
-// ==================================================
-// FSkColorFilter
-// ==================================================
+function InitSkTextBlob: FSkTextBlob;
+  external 'InitSkTextBlob@files:FMXBridge.dll stdcall delayload';
+
+// FSkColorFilter --------------------------------------------------------------
 type
   FSkColorFilter = Interface(IUnknown)
     '{A33F1B77-148E-4883-BACA-748CBBAD637D}'
@@ -552,9 +571,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkPathEffect
-// =============================================================================
+function InitSkColorFilter: FSkColorFilter;
+  external 'InitSkColorFilter@files:FMXBridge.dll stdcall delayload';
+
+// FSkPathEffect ---------------------------------------------------------------
 type
   FSkPathEffect = Interface(IUnknown)
     '{1AAA71FB-15D3-4500-BE00-86F1A2EC3F6F}'
@@ -577,9 +597,10 @@ type
     function Handle: NativeInt;
   end;
 
-// ==================================================
-// FSkShaper
-// ==================================================
+function InitSkPathEffect: FSkPathEffect;
+  external 'InitSkPathEffect@files:FMXBridge.dll stdcall delayload';
+
+// FSkShaper -------------------------------------------------------------------
 type
   FSkShaper = Interface(IUnknown)
     '{FB101C17-655A-4416-A142-EE9AEC2CFBD6}'
@@ -592,9 +613,10 @@ type
     function Handle: NativeInt;
   end;
 
-// ==================================================
-// FSkParagraphStyle
-// ==================================================
+function InitSkShaper: FSkShaper;
+  external 'InitSkShaper@files:FMXBridge.dll stdcall delayload';
+
+// FSkParagraphStyle -----------------------------------------------------------
 type
   FSkParagraphStyle = Interface(IUnknown)
     '{1AA04254-5770-49F3-8C2F-E40911FBF550}'
@@ -611,9 +633,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkTextStyle
-// =============================================================================
+function InitSkParagraphStyle: FSkParagraphStyle;
+  external 'InitSkParagraphStyle@files:FMXBridge.dll stdcall delayload';
+
+// FSkTextStyle ----------------------------------------------------------------
 type
   FSkTextStyle = Interface(IUnknown)
     '{F06B36B2-CCB6-42B4-9DF3-8A7F4143B1CA}'
@@ -640,9 +663,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkParagraphBuilder
-// =============================================================================
+function InitSkTextStyle: FSkTextStyle;
+  external 'InitSkTextStyle@files:FMXBridge.dll stdcall delayload';
+
+// FSkParagraphBuilder ---------------------------------------------------------
 type
   FSkParagraphBuilder = Interface(IUnknown)
     '{73F4AF2D-E844-48B1-B9D8-933ECF4FA653}'
@@ -654,9 +678,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FSkParagraph
-// =============================================================================
+function InitSkParagraphBuilder: FSkParagraphBuilder;
+  external 'InitSkParagraphBuilder@files:FMXBridge.dll stdcall delayload';
+
+// FSkParagraph ----------------------------------------------------------------
 type
   FSkParagraph = Interface(IUnknown)
     '{BC918D4C-8D5B-44CD-8E02-269EF3B3DAF0}'
@@ -666,9 +691,10 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// FPolygon
-// =============================================================================
+function InitSkParagraph: FSkParagraph;
+  external 'InitSkParagraph@files:FMXBridge.dll stdcall delayload';
+
+// FPolygon --------------------------------------------------------------------
 type
   FPolygon = Interface(IUnknown)
     '{C0528FFC-42A2-44E6-BBB4-FFB7B67BC2B3}'
@@ -678,54 +704,9 @@ type
     function Handle: NativeInt;
   end;
 
-// =============================================================================
-// Imports
-// =============================================================================
-procedure sk4d_graphics_init();
-  external 'sk4d_graphics_init@files:sk4d.dll cdecl';
-function InitSkLabelFontStyle: FSkLabelFontStyle;
-  external 'InitSkLabelFontStyle@files:FMXBridge.dll stdcall delayload';
-function InitSkLabel: FSkLabel;
-  external 'InitSkLabel@files:FMXBridge.dll stdcall delayload';
-function InitSkAnimatedPaintBox: FSkAnimatedPaintBox;
-  external 'InitSkAnimatedPaintBox@files:FMXBridge.dll stdcall delayload';
-function InitSkAnimatedImage: FSkAnimatedImage;
-  external 'InitSkAnimatedImage@files:FMXBridge.dll stdcall delayload';
-function InitSkSvg: FSkSvg;
-  external 'InitSkSvg@files:FMXBridge.dll stdcall delayload';
-function InitSkPaint: FSkPaint;
-  external 'InitSkPaint@files:FMXBridge.dll stdcall delayload';
-function InitSkPaintBox: FSkPaintBox;
-  external 'InitSkPaintBox@files:FMXBridge.dll stdcall delayload';
-function InitSkShader: FSkShader;
-  external 'InitSkShader@files:FMXBridge.dll stdcall delayload';
-function InitSkPathBuilder: FSkPathBuilder;
-  external 'InitSkPathBuilder@files:FMXBridge.dll stdcall delayload';
-function InitSkRoundRect: FSkRoundRect;
-  external 'InitSkRoundRect@files:FMXBridge.dll stdcall delayload';
-function InitSkImage: FSkImage;
-  external 'InitSkImage@files:FMXBridge.dll stdcall delayload';
-function InitSkTypeface: FSkTypeface;
-  external 'InitSkTypeface@files:FMXBridge.dll stdcall delayload';
-function InitSkFont: FSkFont;
-  external 'InitSkFont@files:FMXBridge.dll stdcall delayload';
-function InitSkTextBlob: FSkTextBlob;
-  external 'InitSkTextBlob@files:FMXBridge.dll stdcall delayload';
-function InitSkColorFilter: FSkColorFilter;
-  external 'InitSkColorFilter@files:FMXBridge.dll stdcall delayload';
-function InitSkPathEffect: FSkPathEffect;
-  external 'InitSkPathEffect@files:FMXBridge.dll stdcall delayload';
-function InitSkShaper: FSkShaper;
-  external 'InitSkShaper@files:FMXBridge.dll stdcall delayload';
-function InitSkParagraphStyle: FSkParagraphStyle;
-  external 'InitSkParagraphStyle@files:FMXBridge.dll stdcall delayload';
-function InitSkTextStyle: FSkTextStyle;
-  external 'InitSkTextStyle@files:FMXBridge.dll stdcall delayload';
-function InitSkParagraphBuilder: FSkParagraphBuilder;
-  external 'InitSkParagraphBuilder@files:FMXBridge.dll stdcall delayload';
-function InitSkParagraph: FSkParagraph;
-  external 'InitSkParagraph@files:FMXBridge.dll stdcall delayload';
 function InitPolygon: FPolygon;
   external 'InitPolygon@files:FMXBridge.dll stdcall delayload';
+
+// InstallSkiaFonts ------------------------------------------------------------
 procedure InstallSkiaFonts(FontFile: WideString);
   external 'InstallSkiaFonts@files:FMXBridge.dll stdcall delayload';
