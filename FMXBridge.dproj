@@ -7,7 +7,7 @@
         <Config Condition="'$(Config)'==''">Release</Config>
         <Platform Condition="'$(Platform)'==''">Win64</Platform>
         <ProjectName Condition="'$(ProjectName)'==''">FMXBridge</ProjectName>
-        <TargetedPlatforms>3</TargetedPlatforms>
+        <TargetedPlatforms>2</TargetedPlatforms>
         <AppType>Library</AppType>
         <MainSource>FMXBridge.dpr</MainSource>
     </PropertyGroup>
@@ -58,7 +58,6 @@
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
         <SanitizedProjectName>FMXBridge</SanitizedProjectName>
         <DCC_UnitSearchPath>.\Fix;.\Forms;.\Forms\TitleBar;.\Helpers;.\Custom\WebPImage;.\Custom\PicShow;.\ThirdParty\AudioPlayer\Source;.\ThirdParty\AudioPlayer\Dependencies\PCMAudio;.\ThirdParty\Toast;.\ThirdParty\Input;.\ThirdParty\SVGImage;.\ThirdParty\MfPack;.\Custom\GIFImage;.\Custom\RTFViewer;.\ThirdParty\HashLib;.\ThirdParty\HashLib\src\Base;.\ThirdParty\HashLib\src\Checksum;.\ThirdParty\HashLib\src\Crypto;.\ThirdParty\HashLib\src\Crypto\Blake2BParams;.\ThirdParty\HashLib\src\Crypto\Blake2SParams;.\ThirdParty\HashLib\src\Hash128;.\ThirdParty\HashLib\src\Hash32;.\ThirdParty\HashLib\src\Hash64;.\ThirdParty\HashLib\src\Include;.\ThirdParty\HashLib\src\Interfaces;.\ThirdParty\HashLib\src\Interfaces\IBlake2BParams;.\ThirdParty\HashLib\src\Interfaces\IBlake2SParams;.\ThirdParty\HashLib\src\KDF;.\ThirdParty\HashLib\src\Misc;.\ThirdParty\HashLib\src\NullDigest;.\ThirdParty\HashLib\src\Simd;.\ThirdParty\HashLib\src\Simd\Backend;.\ThirdParty\HashLib\src\Simd\Facade;.\ThirdParty\HashLib\src\Utils;.\ThirdParty\Markdown4D\Core;.\ThirdParty\Markdown4D\Fmx;.\ThirdParty\Markdown4D\Layout;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
-        <DCC_Define>SKIA;$(DCC_Define)</DCC_Define>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
         <DCC_UsePackage>vclwinx;fmx;emshosting;vclie;bindengine;VCLRESTComponents;emsclient;SVGIconImageListRestClient;vclx;Skia.Package.RTL;bindcompvclwinx;emsedge;bindcompfmx;soapmidas;SVGIconImageListFMX;vclactnband;VclSmp;inet;fmxase;vcltouch;dbrtl;Skia.Package.FMX;fmxdae;CustomIPTransport;vclwinxnav;vcldsnap;RadiantShapesFmx;vcldb;bindcomp;emsserverresource;inetstn;rtl;vcl;adortl;vclimg;emsclientfiredac;tethering;bindcompvcl;dsnap;SVGMagicPackage;fmxobj;bindcompvclsmp;soaprtl;SVGIconImageList;soapserver;$(DCC_UsePackage)</DCC_UsePackage>
@@ -98,12 +97,13 @@
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_MajorVer>2026</VerInfo_MajorVer>
-        <VerInfo_MinorVer>3</VerInfo_MinorVer>
+        <VerInfo_MinorVer>18</VerInfo_MinorVer>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <VerInfo_Keys>CompanyName=audiofeel;FileDescription=$(MSBuildProjectName)_x64;FileVersion=2026.3.12.0;InternalName=;LegalCopyright=Copyright © 2025 - 2026 audiofeel;LegalTrademarks=$(MSBuildProjectName)  are trademarks of audiofeel;OriginalFilename=;ProgramID=;ProductName=$(MSBuildProjectName);ProductVersion=2026.3.12;Comments=Thank you for using $(MSBuildProjectName)!</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=audiofeel;FileDescription=$(MSBuildProjectName);FileVersion=2026.18.12.0;InternalName=;LegalCopyright=Copyright © 2025 - 2026 audiofeel;LegalTrademarks=$(MSBuildProjectName)  are trademarks of audiofeel;OriginalFilename=;ProgramID=;ProductName=$(MSBuildProjectName);ProductVersion=2026.18.12;Comments=Thank you for using $(MSBuildProjectName)!</VerInfo_Keys>
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
         <VerInfo_Release>12</VerInfo_Release>
+        <VerInfo_DLL>true</VerInfo_DLL>
     </PropertyGroup>
     <ItemGroup>
         <DelphiCompile Include="$(MainSource)">
@@ -138,6 +138,7 @@
         <DCCReference Include="Custom\FMXBridge.BlurRectangle.pas"/>
         <DCCReference Include="Custom\FMXBridge.CheckBoxTree.pas"/>
         <DCCReference Include="Custom\FMXBridge.Custom.pas"/>
+        <DCCReference Include="Custom\FMXBridge.Extract.pas"/>
         <DCCReference Include="Custom\FMXBridge.GlassRectangle.pas"/>
         <DCCReference Include="Custom\FMXBridge.GIFImage.pas"/>
         <DCCReference Include="Custom\FMXBridge.PicShow.pas"/>
@@ -167,8 +168,6 @@
                     <Source Name="MainSource">FMXBridge.dpr</Source>
                 </Source>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k370.bpl">Embarcadero C++Builder Office 2000 Servers Package</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp370.bpl">Embarcadero C++Builder Office XP Servers Package</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>
@@ -186,54 +185,6 @@
                 </DeployFile>
                 <DeployFile LocalName="$(BDS)\Redist\osx32\libcgunwind.1.0.dylib" Class="DependencyModule">
                     <Platform Name="OSX32">
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile Condition="'$(SKIADIR)'==''" Required="true" LocalName="$(BDS)\bin64\sk4d.dll" Configuration="Release" Class="Skia">
-                    <Platform Name="Win64">
-                        <RemoteDir>.\</RemoteDir>
-                        <Operation>0</Operation>
-                        <RemoteName>sk4d.dll</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile Condition="'$(SKIADIR)'==''" Required="true" LocalName="$(BDS)\bin\sk4d.dll" Configuration="Release" Class="Skia">
-                    <Platform Name="Win32">
-                        <RemoteDir>.\</RemoteDir>
-                        <Operation>0</Operation>
-                        <RemoteName>sk4d.dll</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile Condition="'$(SKIADIR)'==''" Required="true" LocalName="$(BDS)\binarm64ec\sk4d.dll" Configuration="Release" Class="Skia">
-                    <Platform Name="WinARM64EC">
-                        <RemoteDir>.\</RemoteDir>
-                        <Operation>0</Operation>
-                        <RemoteName>sk4d.dll</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile Condition="'$(SKIADIR)'!=''" Required="true" LocalName="$(SKIADIR)\Binary\Shared\Win32\sk4d.dll" Configuration="Release" Class="Skia">
-                    <Platform Name="Win32">
-                        <RemoteDir>.\</RemoteDir>
-                        <Operation>0</Operation>
-                        <RemoteName>sk4d.dll</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile Condition="'$(SKIADIR)'!=''" Required="true" LocalName="$(SKIADIR)\Binary\Shared\Win64\sk4d.dll" Configuration="Release" Class="Skia">
-                    <Platform Name="Win64">
-                        <RemoteDir>.\</RemoteDir>
-                        <Operation>0</Operation>
-                        <RemoteName>sk4d.dll</RemoteName>
-                        <Overwrite>true</Overwrite>
-                    </Platform>
-                </DeployFile>
-                <DeployFile Condition="'$(SKIADIR)'!=''" Required="true" LocalName="$(SKIADIR)\Binary\Shared\WinARM64EC\sk4d.dll" Configuration="Release" Class="Skia">
-                    <Platform Name="WinARM64EC">
-                        <RemoteDir>.\</RemoteDir>
-                        <Operation>0</Operation>
-                        <RemoteName>sk4d.dll</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
@@ -1219,7 +1170,7 @@
                 <ProjectRoot Platform="WinARM64EC" Name="$(PROJECTNAME)"/>
             </Deployment>
             <Platforms>
-                <Platform value="Win32">True</Platform>
+                <Platform value="Win32">False</Platform>
                 <Platform value="Win64">True</Platform>
                 <Platform value="WinARM64EC">False</Platform>
             </Platforms>

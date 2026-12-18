@@ -4,12 +4,6 @@ library FMXBridge;
 {$WEAKLINKRTTI ON}
 {$RTTI EXPLICIT METHODS([]) PROPERTIES([]) FIELDS([])}
 
-{$IFDEF WIN32}
-  {$LIBSUFFIX '_x86'}
-{$ELSE}
-  {$LIBSUFFIX '_x64'}
-{$ENDIF}
-
 {$R FMXBridge.res}
 
 uses
@@ -44,6 +38,7 @@ uses
   FMXBridge.BlurRectangle in 'Custom\FMXBridge.BlurRectangle.pas',
   FMXBridge.CheckBoxTree in 'Custom\FMXBridge.CheckBoxTree.pas',
   FMXBridge.Custom in 'Custom\FMXBridge.Custom.pas',
+  FMXBridge.Extract in 'Custom\FMXBridge.Extract.pas',
   FMXBridge.GlassRectangle in 'Custom\FMXBridge.GlassRectangle.pas',
   FMXBridge.GIFImage in 'Custom\FMXBridge.GIFImage.pas',
   FMXBridge.PicShow in 'Custom\FMXBridge.PicShow.pas',
