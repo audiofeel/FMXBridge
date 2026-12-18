@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Constants
-//  Last Updated : 2026-4-12
+//  Last Updated : 2026-18-12
 // =============================================================================
 
 // FMX Colors ------------------------------------------------------------------
@@ -406,3 +406,38 @@ const
   GRID_COLUMN_FLOAT    = 8;
   GRID_COLUMN_INTEGER  = 9;
   GRID_COLUMN_GLYPH    = 10;
+
+// FAExtract -------------------------------------------------------------------
+  FAEXTRACT_OK = 0;
+
+  FAEXTRACT_RESULT_SUCCESS   = 0;
+  FAEXTRACT_RESULT_CANCELLED = 1;
+  FAEXTRACT_RESULT_FAILED    = 2;
+
+  FAEXTRACT_STATE_IDLE       = 0;
+  FAEXTRACT_STATE_PREPARING  = 1;
+  FAEXTRACT_STATE_EXTRACTING = 2;
+  FAEXTRACT_STATE_COMPLETED  = 3;
+  FAEXTRACT_STATE_CANCELLED  = 4;
+  FAEXTRACT_STATE_FAILED     = 5;
+  FAEXTRACT_STATE_PAUSED     = 6;
+
+  FAEXTRACT_STAGE_NONE       = 0;
+  FAEXTRACT_STAGE_PREPARING  = 1;
+  FAEXTRACT_STAGE_EXTRACTING = 2;
+  FAEXTRACT_STAGE_FINISHED   = 3;
+
+  FAEXTRACT_ERR_NO_ARCHIVES            = -10001;
+  FAEXTRACT_ERR_INVALID_STATE          = -10002;
+  FAEXTRACT_ERR_DLL_LOAD               = -10003;
+  FAEXTRACT_ERR_DLL_EXPORT             = -10004;
+  FAEXTRACT_ERR_OUTPUT_DIRECTORY       = -10005;
+  FAEXTRACT_ERR_THREAD                 = -10006;
+  FAEXTRACT_ERR_PROGRESS_CALLBACK      = -10007;
+  FAEXTRACT_ERR_ARCHIVE_NOT_FOUND      = -10008;
+  FAEXTRACT_ERR_PAUSE_EVENT            = -10009;
+  FAEXTRACT_ERR_PASSWORD_TOO_LONG      = -10010;
+  FAEXTRACT_ERR_INVALID_ARCHIVE_INDEX  = -10011;
+  FAEXTRACT_ERR_INVALID_ARCHIVE_FOLDER = -10012;
+
+  FAEXTRACT_TIME_UNKNOWN = -1;
