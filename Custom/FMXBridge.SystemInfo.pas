@@ -1,3 +1,4 @@
+
 unit FMXBridge.SystemInfo;
 
 interface
@@ -65,9 +66,9 @@ type
       : Boolean; stdcall;
   end;
 
-  // =============================================================================
-  // FSystemInfo
-  // =============================================================================
+// =============================================================================
+// FSystemInfo
+// =============================================================================
 type
   TUserType = (utUnknown, utUser, utAdmin, utGuest, utSystem);
 
@@ -187,9 +188,9 @@ type
     function GetRunningAppCount: Integer; stdcall;
   end;
 
-  // =============================================================================
-  // Expotrs
-  // =============================================================================
+// =============================================================================
+// Expotrs
+// =============================================================================
 function InitStorageInfo: FStorageInfo; stdcall;
 function InitSystemInfo: FSystemInfo; stdcall;
 
@@ -883,14 +884,10 @@ begin
 
       if GPU.Dedicated then
       begin
-{$IFDEF WIN64}
         FGPUMemory := UInt64(Desc.DedicatedVideoMemory) div 1024 div 1024;
 
         if FGPUMemory = 0 then
           FGPUMemory := GPU.VRAM div 1024 div 1024;
-{$ELSE}
-        FGPUMemory := GPU.VRAM div 1024 div 1024;
-{$ENDIF}
       end
       else
       begin
@@ -1410,6 +1407,8 @@ begin
   Result := TFSystemInfo.Create;
 end;
 
-exports InitStorageInfo, InitSystemInfo;
+exports
+  InitStorageInfo,
+  InitSystemInfo;
 
 end.
