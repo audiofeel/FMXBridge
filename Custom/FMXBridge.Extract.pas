@@ -42,6 +42,8 @@ type
     ['{3C62957E-BC3C-4B88-A87E-CF81C955B1F6}']
     function AddArchive(const ArchiveName, Password: WideString)
       : Integer; stdcall;
+    function AddArchiveFolder(const ArchiveName, Password, FolderInArchive
+      : WideString): Integer; stdcall;
     function ClearArchives: Integer; stdcall;
     function GetArchiveCount: Integer; stdcall;
     function ExtractAll(const OutputDirectory: WideString;
@@ -60,8 +62,8 @@ type
     function IsPaused: Boolean; stdcall;
     function GetArchiveInfo(Index: Integer; var Info: TFAExtractArchiveInfo)
       : Integer; stdcall;
-    function AddArchiveFolder(const ArchiveName, Password, FolderInArchive
-      : WideString): Integer; stdcall;
+    function GetCompletedFileCount: Integer; stdcall;
+    function GetCompletedFile(Index: Integer): WideString; stdcall;
   end;
 
   TFALock = record
@@ -92,6 +94,7 @@ type
     FLastCallbackSerial: UInt64;
     FCurrentArchive: string;
     FCurrentFile: string;
+    FCompletedFiles: array of string;
     FOutputDirectory: string;
     FCallback: TFAExtractProgressEvent;
     FErrorCode: Integer;
@@ -146,12 +149,15 @@ type
     function GetUnarcErrorText(AErrorCode: Integer): string;
     function GetResultCode: Integer;
     procedure CancelInternal(AUserRequest: Boolean);
+    procedure AddCompletedFile_NoLock(const FileName: string);
   public
     constructor Create;
     destructor Destroy; override;
 
     function AddArchive(const ArchiveName, Password: WideString)
       : Integer; stdcall;
+    function AddArchiveFolder(const ArchiveName, Password, FolderInArchive
+      : WideString): Integer; stdcall;
     function ClearArchives: Integer; stdcall;
     function GetArchiveCount: Integer; stdcall;
     function ExtractAll(const OutputDirectory: WideString;
@@ -170,8 +176,8 @@ type
     function IsPaused: Boolean; stdcall;
     function GetArchiveInfo(Index: Integer; var Info: TFAExtractArchiveInfo)
       : Integer; stdcall;
-    function AddArchiveFolder(const ArchiveName, Password, FolderInArchive
-      : WideString): Integer; stdcall;
+    function GetCompletedFileCount: Integer; stdcall;
+    function GetCompletedFile(Index: Integer): WideString; stdcall;
   end;
 
 const
@@ -1004,6 +1010,7 @@ begin
       begin
         Inc(FProgress.ProcessedFiles);
         Inc(FProgress.ArchiveProcessedFiles);
+        AddCompletedFile_NoLock(FCurrentFile);
       end;
       EventText := Utf8PointerToString(Str);
       FCurrentFile := EventText;
@@ -1470,6 +1477,8 @@ begin
       begin
         Inc(FProgress.ProcessedFiles);
         Inc(FProgress.ArchiveProcessedFiles);
+        AddCompletedFile_NoLock(FCurrentFile);
+
         FCurrentFileActive := False;
         FCurrentFileRemaining := 0;
         MarkProgressChanged_NoLock;
@@ -1691,6 +1700,7 @@ begin
   try
     FErrorCode := 0;
     FErrorMessage := '';
+    SetLength(FCompletedFiles, 0);
     FProgress := Default (TFAExtractProgress);
     FProgress.State := FAEXTRACT_STATE_PREPARING;
     FProgress.Stage := FAEXTRACT_STAGE_PREPARING;
@@ -1814,6 +1824,41 @@ begin
   FLock.Enter;
   try
     Result := WideString(FCurrentFile);
+  finally
+    FLock.Leave;
+  end;
+end;
+
+procedure TFAExtract.AddCompletedFile_NoLock(const FileName: string);
+var
+  Index: Integer;
+begin
+  if FileName = '' then
+    Exit;
+
+  Index := Length(FCompletedFiles);
+  SetLength(FCompletedFiles, Index + 1);
+  FCompletedFiles[Index] := FileName;
+end;
+
+function TFAExtract.GetCompletedFileCount: Integer;
+begin
+  FLock.Enter;
+  try
+    Result := Length(FCompletedFiles);
+  finally
+    FLock.Leave;
+  end;
+end;
+
+function TFAExtract.GetCompletedFile(Index: Integer): WideString;
+begin
+  Result := '';
+
+  FLock.Enter;
+  try
+    if (Index >= 0) and (Index < Length(FCompletedFiles)) then
+      Result := WideString(FCompletedFiles[Index]);
   finally
     FLock.Leave;
   end;
