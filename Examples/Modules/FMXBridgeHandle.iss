@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-18-12
+//  Last Updated : 2026-19-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -9498,7 +9498,10 @@ type
 
   FFAExtract = interface(IUnknown)
     '{3C62957E-BC3C-4B88-A87E-CF81C955B1F6}'
-    function AddArchive(const ArchiveName, Password: WideString): Integer;
+    function AddArchive(const ArchiveName, Password: WideString)
+      : Integer;
+    function AddArchiveFolder(const ArchiveName, Password, FolderInArchive
+      : WideString): Integer;
     function ClearArchives: Integer;
     function GetArchiveCount: Integer;
     function ExtractAll(const OutputDirectory: WideString;
@@ -9515,10 +9518,10 @@ type
     procedure Pause;
     procedure Resume;
     function IsPaused: Boolean;
-    function GetArchiveInfo(Index: Integer;
-      var Info: TFAExtractArchiveInfo): Integer;
-    function AddArchiveFolder(const ArchiveName, Password,
-      FolderInArchive: WideString): Integer;
+    function GetArchiveInfo(Index: Integer; var Info: TFAExtractArchiveInfo)
+      : Integer;
+    function GetCompletedFileCount: Integer;
+    function GetCompletedFile(Index: Integer): WideString;
   end;
 
 function InitFAExtract: FFAExtract;
