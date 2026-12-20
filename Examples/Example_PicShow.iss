@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_PicShow
 AppVersion=1.0

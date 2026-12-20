@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_SystemInfo
 AppVersion=1.0

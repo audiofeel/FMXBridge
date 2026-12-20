@@ -1,4 +1,6 @@
+
 [Setup]
+AppID={{6F9CBE1A-8F71-4E53-A1BD-BC556A4AAF42}
 AppName=FMXBridge_WindowsToast
 AppVersion=1.0
 CreateAppDir=no

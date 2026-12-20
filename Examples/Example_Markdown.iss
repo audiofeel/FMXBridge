@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_MarkdownViewer
 AppVersion=1.0

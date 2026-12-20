@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_3D Anim
 AppVersion=1.0
 CreateAppDir=no

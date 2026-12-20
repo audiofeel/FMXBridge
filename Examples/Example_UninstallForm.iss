@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_UninstallForm
 AppVersion=1.0
 DefaultDirName={autopf}\FMXBridge_UninstallForm

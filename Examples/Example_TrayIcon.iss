@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_TrayIcon
 AppVersion=1.0

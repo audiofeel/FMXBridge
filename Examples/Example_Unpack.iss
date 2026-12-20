@@ -62,7 +62,7 @@ Source: "Unpack\unarc.dll"; Flags: dontcopy
 
 Source: "Files\Styles\Hexe.fsf"; Flags: dontcopy
 Source: "Files\Images\Img2.jpg"; Flags: dontcopy
-Source: "Files\SpriteImages\Button.png"; Flags: dontcopy
+Source: "Files\SpriteImages\button1.png"; Flags: dontcopy
 Source: "Files\Music\music.mp3"; Flags: dontcopy
 Source: "Files\setup.ico"; Flags: dontcopy
 
@@ -831,7 +831,7 @@ begin
 
   BackBtn.FCreate(FormLayer.Handle);
   BackBtn.SetBounds(424, 451, 117, 32);
-  BackBtn.SetImage(ExtractAndLoad('button.png'));
+  BackBtn.SetImage(ExtractAndLoad('button1.png'));
   BackBtn.Text('Back');
   BackBtn.FontSetting('Bahnschrift', 15, ALMintcream);
   BackBtn.OnClick(@CommonOnClick);
@@ -839,14 +839,14 @@ begin
 
   NextBtn.FCreate(FormLayer.Handle);
   NextBtn.SetBounds(BackBtn.GetLeft + BackBtn.GetWidth + 13, 451, 117, 32);
-  NextBtn.SetImage(ExtractAndLoad('button.png'));
+  NextBtn.SetImage(ExtractAndLoad('button1.png'));
   NextBtn.Text('Proceed');
   NextBtn.FontSetting('Bahnschrift', 15, ALMintcream);
   NextBtn.OnClick(@CommonOnClick);
 
   CloseBtn.FCreate(FormLayer.Handle);
   CloseBtn.SetBounds(NextBtn.GetLeft + NextBtn.GetWidth + 13, 451, 117, 32);
-  CloseBtn.SetImage(ExtractAndLoad('button.png'));
+  CloseBtn.SetImage(ExtractAndLoad('button1.png'));
   CloseBtn.Text('Close');
   CloseBtn.FontSetting('Bahnschrift', 15, ALMintcream);
   CloseBtn.OnClick(@CommonOnClick);
@@ -871,14 +871,14 @@ begin
 
   ExitFormYesBtn.FCreate(ExitForm.Handle);
   ExitFormYesBtn.SetBounds(280, 132, 110, 29);
-  ExitFormYesBtn.SetImage(ExtractAndLoad('button.png'));
+  ExitFormYesBtn.SetImage(ExtractAndLoad('button1.png'));
   ExitFormYesBtn.Text('Yes');
   ExitFormYesBtn.FontSetting('Bahnschrift', 14, ALMintcream);
   ExitFormYesBtn.OnClick(@CommonOnClick);
 
   ExitFormNoBtn.FCreate(ExitForm.Handle);
   ExitFormNoBtn.SetBounds(400, 132, 110, 29);
-  ExitFormNoBtn.SetImage(ExtractAndLoad('button.png'));
+  ExitFormNoBtn.SetImage(ExtractAndLoad('button1.png'));
   ExitFormNoBtn.Text('No');
   ExitFormNoBtn.FontSetting('Bahnschrift', 14, ALMintcream);
   ExitFormNoBtn.OnClick(@CommonOnClick);
@@ -1102,8 +1102,7 @@ begin
   CurrentTxt.Text(CnvtUTF32ToUTF16('U+2726') + ' Current archive: ' + FormatPercent(P.ArchivePercent));
 
   OverallPBar.Value(ProgressPosition(P.OverallPercent));
-  OverallTxt.Text(
-    CnvtUTF32ToUTF16('U+2726') + ' Overall progress: ' + FormatPercent(P.OverallPercent));
+  OverallTxt.Text(CnvtUTF32ToUTF16('U+2726') + ' Overall progress: ' + FormatPercent(P.OverallPercent));
 
   ElapsedSeconds := (FAGetTickCount64 - ExtractionStartTick) div 1000;
 

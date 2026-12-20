@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_TaskbarProgress
 AppVersion=1.0
 CreateAppDir=no
@@ -20,6 +21,8 @@ var
   TitleBar         : FWinTitleBar;
   Taskbar          : FThumbButtons;
 
+  MessagePump      : FMessagePump;
+
   InfoText         : FText;
   StatusText       : FText;
 
@@ -37,13 +40,15 @@ procedure SleepWin(Milliseconds: Cardinal);
 
 procedure FMXInit;
 begin
-  FMXForm   := InitFormHandle;
-  FormLayer := InitLayoutHandle;
-  TitleBar  := InitWinTitleBarHandle;
-  Taskbar   := InitThumbButtons;
+  FMXForm        := InitFormHandle;
+  FormLayer      := InitLayoutHandle;
+  TitleBar       := InitWinTitleBarHandle;
+  Taskbar        := InitThumbButtons;
 
-  InfoText   := InitTextHandle;
-  StatusText := InitTextHandle;
+  MessagePump    := InitMessagePump;
+
+  InfoText       := InitTextHandle;
+  StatusText     := InitTextHandle;
 
   Btn25            := InitButtonHandle;
   Btn50            := InitButtonHandle;
@@ -147,7 +152,7 @@ begin
         if (I mod 10) = 0 then
           SetStatus('Имитация прогресса: ' + IntToStr(I) + '%');
 
-        ProcessMessages;
+        MessagePump.ProcessMessages;
         SleepWin(30);
       end;
 

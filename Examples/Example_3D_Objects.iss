@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_3D Objects
 AppVersion=1.0
 CreateAppDir=no

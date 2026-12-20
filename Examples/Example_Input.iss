@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_Input
 AppVersion=1.0

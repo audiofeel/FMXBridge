@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_GifImage
 AppVersion=1.0
 CreateAppDir=no

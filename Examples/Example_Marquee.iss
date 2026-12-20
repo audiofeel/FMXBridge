@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_Marquee
 AppVersion=1.0

@@ -1,8 +1,8 @@
+
 [Setup]
 AppName=FMXBridge_ExtractIconFromResource
 AppVersion=1.0
 CreateAppDir=no
-AppCopyright=audiofeel
 SetupIconFile=Files\setup.ico
 SetupArchitecture=x64
 Compression=zip

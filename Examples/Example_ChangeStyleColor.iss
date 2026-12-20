@@ -1,9 +1,10 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_ChangeStyleColor
 AppVersion=1.0
 CreateAppDir=no
 SetupIconFile=Files\setup.ico
-//SetupArchitecture=x64
+SetupArchitecture=x64
 Compression=zip
 
 [CustomMessages]

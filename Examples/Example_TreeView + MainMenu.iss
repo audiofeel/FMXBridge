@@ -1,5 +1,5 @@
-﻿[Setup]
-AppId=FMXBridge_TreeView + MainMenu
+﻿
+[Setup]
 AppName=FMXBridge_TreeView + MainMenu
 AppVersion=1.0
 CreateAppDir=no

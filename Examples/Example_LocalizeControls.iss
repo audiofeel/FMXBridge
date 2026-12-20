@@ -1,5 +1,5 @@
-﻿[Setup]
-AppId=FMXBridge_LocalizeControls
+﻿
+[Setup]
 AppName=FMXBridge_LocalizeControls
 AppVersion=1.0
 CreateAppDir=no

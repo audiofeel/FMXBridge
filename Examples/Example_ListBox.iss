@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_ListBox
 AppVersion=1.0
 CreateAppDir=no

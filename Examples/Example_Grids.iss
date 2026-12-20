@@ -1,6 +1,7 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_Grids
-AppVersion=1.4
+AppVersion=1.0
 CreateAppDir=no
 SetupIconFile=Files\setup.ico
 SetupArchitecture=x64

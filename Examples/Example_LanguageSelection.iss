@@ -6,7 +6,6 @@
 AppName=FMXBridge - LangForm
 AppVersion=1.0
 CreateAppDir=no
-AppCopyright=audiofeel
 SetupIconFile=Files\setup.ico
 SetupArchitecture=x64
 Compression=zip
@@ -50,6 +49,8 @@ var
   FormLayer        : FLayout;
   TitleBar         : FWinTitleBar;
 
+  MessagePump      : FMessagePump;
+
   Text1            : FLabel;
   Text2            : FLabel;
 
@@ -72,6 +73,8 @@ begin
   FMXForm          := InitFormHandle;
   FormLayer        := InitLayoutHandle;
   TitleBar         := InitWinTitleBarHandle;
+
+  MessagePump      := InitMessagePump;
 
   Text1            := InitLabelHandle;
   Text2            := InitLabelHandle;
@@ -115,7 +118,7 @@ begin
 
   LangForm.Show;
 
-  BeginHaltProc;
+  MessagePump.BeginHaltProc;
 end;
 
 procedure LangComboBoxOnChange(Sender: TObject);
@@ -152,13 +155,13 @@ begin
       WizardLang:= LangComboBox.GetItem(LangComboBox.GetItemIndex) + '_';
       UpdateSetupLanguage;
       LangForm.Close;
-      EndHaltProc;
+      MessagePump.EndHaltProc;
     end;
 
     TObject(LangFormCancelBtn.GetObject):
     begin
       LangForm.Close;
-      EndHaltProc;
+      MessagePump.EndHaltProc;
       WizardForm.Close;
       FMXBridgeShutDown;
     end;

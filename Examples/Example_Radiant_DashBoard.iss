@@ -1,5 +1,5 @@
-﻿[Setup]
-AppId=FMXBridge_Radiant_DashBoard
+﻿
+[Setup]
 AppName=FMXBridge_Radiant_DashBoard
 AppVersion=1.0
 CreateAppDir=no

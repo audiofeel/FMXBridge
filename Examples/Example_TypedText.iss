@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_TypedText
 AppVersion=1.0

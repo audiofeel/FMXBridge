@@ -1,3 +1,4 @@
+
 [Setup]
 AppName=FMXBridge_RatingBar
 AppVersion=1.0

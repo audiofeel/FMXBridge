@@ -1,4 +1,5 @@
-﻿[Setup]
+﻿
+[Setup]
 AppName=FMXBridge_Radiant_Game
 AppVersion=1.0
 CreateAppDir=no
