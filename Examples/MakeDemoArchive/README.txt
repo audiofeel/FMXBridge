@@ -1,7 +1,6 @@
-FAExtract-Demo — два зашифрованных архива
+Example_Unpack — два зашифрованных архива
 
 В комплекте:
-  FAExtract-Demo.iss      — демонстрационный установщик Inno Setup;
   MakeDemoArchive.ps1     — генератор двух тестовых архивов;
   Run-MakeDemoArchive.cmd — запуск генератора двойным щелчком.
 
@@ -29,13 +28,13 @@ FAExtract-Demo — два зашифрованных архива
 3. FreeArc-C автоматически добавляет к имени архива расширение .arc.
    Поэтому при создании появляются data1.bin.arc и data2.bin.arc.
    После успешного создания генератор переименовывает их в data1.bin
-   и data2.bin. Именно эти имена указаны в FAExtract-Demo.iss.
+   и data2.bin. Именно эти имена указаны в Example_Unpack.iss.
 
 4. Скомпилируйте FAExtract-Demo.iss. Благодаря OutputDir=Output архивы
    будут находиться рядом с собранным установщиком.
 
 Оба архива используют шифрование -hp и один пароль: test123.
-Он задан в генераторе и в FAExtract-Demo.iss через #define Password.
+Он задан в генераторе и в Example_Unpack.iss через #define Password.
 
 Для повторной генерации с заменой имеющихся архивов используйте:
 
