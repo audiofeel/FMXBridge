@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-19-12
+//  Last Updated : 2026-20-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -9401,8 +9401,10 @@ type
     '{73CFA424-DFEC-44AD-AFC5-B5EB4F239057}'
     procedure SetAppInfo(const AppID, AppName, IconFile: WideString);
     procedure Show(const Title, MessageText: WideString);
-    procedure ShowImage(const Title, MessageText, ImageFile: WideString);
-    procedure ShowLogo(const Title, MessageText, ImageFile: WideString);
+    procedure ShowImage(const Title, MessageText,
+      ImageFile: WideString);
+    procedure ShowLogo(const Title, MessageText,
+      ImageFile: WideString);
   end;
 
 function InitToastHandle: FToast;
