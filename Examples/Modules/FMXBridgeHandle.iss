@@ -3512,6 +3512,7 @@ type
       FontColor: TAlphaColor);
     procedure TextSetting(FWordWrap: Boolean;
       FHorzAlign, FVertAlign: TTextAlign);
+    procedure FontStyle(FStyle: TFontStyles);
     procedure Color(FontColor: TAlphaColor);
     procedure Opacity(FOpacity: Single);
     procedure RotationAngle(FValue: Single);
@@ -6947,7 +6948,6 @@ type
   FMarkdownViewer = interface(IUnknown)
     '{F3A3A970-9C3A-4C8C-86A1-3B7A627D8A41}'
     procedure FCreate(FParent: TFmxObject);
-
     procedure Left(FLeft: Single);
     procedure Top(FTop: Single);
     procedure Height(FHeight: Single);
@@ -6961,13 +6961,11 @@ type
     procedure BringToFront;
     procedure SendToBack;
     procedure SetTag(FTag: Integer);
-
     procedure Markdown(const AValue: WideString);
     function GetMarkdown: WideString;
     procedure AppendMarkdown(const AValue: WideString);
     procedure LoadFromFile(const AFileName: WideString);
     procedure Clear;
-
     procedure DarkMode(AValue: Boolean);
     procedure Zoom(AValue: Integer);
     function GetZoom: Integer;
@@ -6976,12 +6974,10 @@ type
     procedure ScrollOffset(AValue: Single);
     function GetScrollOffset: Single;
     function GetContentHeight: Integer;
-
     procedure AllowRemoteImages(AValue: Boolean);
     procedure RestrictImagesToDocumentFolder(AValue: Boolean);
     procedure ImageBaseUrl(const AValue: WideString);
     procedure MaxImageBytes(AValue: Integer);
-
     procedure CopyAsMarkdown(AValue: Boolean);
     procedure SelectAll;
     procedure ClearSelection;
@@ -6989,19 +6985,16 @@ type
     procedure CopySelectionAsMarkdown;
     function GetSelectedText: WideString;
     function GetSelectedMarkdown: WideString;
-
     function FindText(const ANeedle: WideString): Boolean;
     function FindPrevious(const ANeedle: WideString): Boolean;
     function FindMatchCount(const ANeedle: WideString): Integer;
     procedure HighlightMatches(const ANeedle: WideString);
     procedure ClearHighlights;
     function ScrollToAnchor(const AAnchor: WideString): Boolean;
-
     procedure OnLinkClick(Event: TMarkdownLinkClickEvent);
     procedure Visible(AValue: Boolean);
     procedure Enabled(AValue: Boolean);
     procedure SetFocus;
-
     function GetTag: Integer;
     function GetLeft: Single;
     function GetTop: Single;
