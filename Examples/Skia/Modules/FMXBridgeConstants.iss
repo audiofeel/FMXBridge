@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Constants
-//  Last Updated : 2026-18-12
+//  Last Updated : 2026-20-12
 // =============================================================================
 
 // FMX Colors ------------------------------------------------------------------
@@ -32,8 +32,8 @@ const
   ALDarkCyan       = $FF008B8B;
   ALDarkGoldenrod  = $FFB8860B;
   ALDarkGray       = $FFA9A9A9;
-  ALDarkGrey       = $FFA9A9A9;
   ALDarkGreen      = $FF006400;
+  ALDarkGrey       = $FFA9A9A9;
   ALDarkKhaki      = $FFBDB76B;
   ALDarkMagenta    = $FF8B008B;
   ALDarkOliveGreen = $FF556B2F;
@@ -48,40 +48,42 @@ const
   ALDarkTurquoise  = $FF00CED1;
   ALDarkViolet     = $FF9400D3;
 
-  ALDeepPink      = $FFFF1493;
-  ALDeepSkyBlue   = $FF00BFFF;
-  ALDimGray       = $FF696969;
-  ALDimGrey       = $FF696969;
-  ALDodgerBlue    = $FF1E90FF;
-  ALFireBrick     = $FFB22222;
-  ALFloralWhite   = $FFFFFAF0;
-  ALForestGreen   = $FF228B22;
-  ALFuchsia       = $FFFF00FF;
-  ALGainsboro     = $FFDCDCDC;
-  ALGhostWhite    = $FFF8F8FF;
-  ALGold          = $FFFFD700;
-  ALGoldenrod     = $FFDAA520;
-  ALGray          = $FF808080;
-  ALGreen         = $FF008000;
-  ALGreenYellow   = $FFADFF2F;
-  ALHoneydew      = $FFF0FFF0;
-  ALHotPink       = $FFFF69B4;
-  ALIndianRed     = $FFCD5C5C;
-  ALIndigo        = $FF4B0082;
-  ALIvory         = $FFFFFFF0;
-  ALKhaki         = $FFF0E68C;
-  ALLavender      = $FFE6E6FA;
-  ALLavenderBlush = $FFFFF0F5;
-  ALLawnGreen     = $FF7CFC00;
-  ALLemonChiffon  = $FFFFFACD;
+  ALDeepPink       = $FFFF1493;
+  ALDeepSkyBlue    = $FF00BFFF;
+  ALDimGray        = $FF696969;
+  ALDimGrey        = $FF696969;
+  ALDodgerBlue     = $FF1E90FF;
+  ALFireBrick      = $FFB22222;
+  ALFloralWhite    = $FFFFFAF0;
+  ALForestGreen    = $FF228B22;
+  ALFuchsia        = $FFFF00FF;
+  ALGainsboro      = $FFDCDCDC;
+  ALGhostWhite     = $FFF8F8FF;
+  ALGold           = $FFFFD700;
+  ALGoldenrod      = $FFDAA520;
+  ALGray           = $FF808080;
+  ALGreen          = $FF008000;
+  ALGreenYellow    = $FFADFF2F;
+  ALGrey           = $FF808080;
+  ALHoneydew       = $FFF0FFF0;
+  ALHotPink        = $FFFF69B4;
+  ALIndianRed      = $FFCD5C5C;
+  ALIndigo         = $FF4B0082;
+  ALIvory          = $FFFFFFF0;
+
+  ALKhaki          = $FFF0E68C;
+  ALLavender       = $FFE6E6FA;
+  ALLavenderBlush  = $FFFFF0F5;
+  ALLawnGreen      = $FF7CFC00;
+  ALemonChiffon    = $FFFFFACD;
 
   ALLightBlue            = $FFADD8E6;
   ALLightCoral           = $FFF08080;
   ALLightCyan            = $FFE0FFFF;
   ALLightGoldenrodYellow = $FFFAFAD2;
   ALLightGray            = $FFD3D3D3;
-  ALLightGrey            = $FFD3D3D3;
   ALLightGreen           = $FF90EE90;
+  ALLightGrey            = $FFD3D3D3;
   ALLightPink            = $FFFFB6C1;
   ALLightSalmon          = $FFFFA07A;
   ALLightSeaGreen        = $FF20B2AA;
@@ -91,11 +93,11 @@ const
   ALLightSteelBlue       = $FFB0C4DE;
   ALLightYellow          = $FFFFFFE0;
 
-  ALLime      = $FF00FF00;
-  ALLimeGreen = $FF32CD32;
-  ALLinen     = $FFFAF0E6;
-  ALMagenta   = $FFFF00FF;
-  ALMaroon    = $FF800000;
+  ALLime           = $FF00FF00;
+  ALLimeGreen      = $FF32CD32;
+  ALLinen          = $FFFAF0E6;
+  ALMagenta        = $FFFF00FF;
+  ALMaroon         = $FF800000;
 
   ALMediumAquamarine  = $FF66CDAA;
   ALMediumBlue        = $FF0000CD;
@@ -119,6 +121,7 @@ const
   ALOrange        = $FFFFA500;
   ALOrangeRed     = $FFFF4500;
   ALOrchid        = $FFDA70D6;
+
   ALPaleGoldenrod = $FFEEE8AA;
   ALPaleGreen     = $FF98FB98;
   ALPaleTurquoise = $FFAFEEEE;
@@ -130,10 +133,11 @@ const
   ALPlum          = $FFDDA0DD;
   ALPowderBlue    = $FFB0E0E6;
   ALPurple        = $FF800080;
-  ALRebeccaPurple = $FF663399;
+
   ALRed           = $FFFF0000;
   ALRosyBrown     = $FFBC8F8F;
   ALRoyalBlue     = $FF4169E1;
+
   ALSaddleBrown   = $FF8B4513;
   ALSalmon        = $FFFA8072;
   ALSandyBrown    = $FFF4A460;
@@ -144,20 +148,25 @@ const
   ALSkyBlue       = $FF87CEEB;
   ALSlateBlue     = $FF6A5ACD;
   ALSlateGray     = $FF708090;
+  ALSlateGrey     = $FF708090;
   ALSnow          = $FFFFFAFA;
   ALSpringGreen   = $FF00FF7F;
   ALSteelBlue     = $FF4682B4;
+
   ALTan           = $FFD2B48C;
   ALTeal          = $FF008080;
   ALThistle       = $FFD8BFD8;
   ALTomato        = $FFFF6347;
   ALTurquoise     = $FF40E0D0;
+
   ALViolet        = $FFEE82EE;
   ALWheat         = $FFF5DEB3;
   ALWhite         = $FFFFFFFF;
   ALWhiteSmoke    = $FFF5F5F5;
+
   ALYellow        = $FFFFFF00;
   ALYellowGreen   = $FF9ACD32;
+
   ALNull          = $00000000;
 
 // Taskbar Progress ------------------------------------------------------------
