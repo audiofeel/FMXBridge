@@ -11,7 +11,13 @@ type
   public
     class procedure ApplyGradient(FBrush: TBrush; FColor1, FColor2: TAlphaColor;
       FStyle: TGradientStyle); static;
-    class procedure ApplyLinearAngle(FBrush: TBrush; FAngle: Single); static;
+
+    class procedure ApplyLinearAngle(FBrush: TBrush;
+      FAngle: Single); overload; static;
+
+    class procedure ApplyLinearAngle(FBrush: TBrush;
+      FAngle, FWidth, FHeight: Single); overload; static;
+
     class procedure ApplyRadialAngle(FBrush: TBrush; FAngle: Single); static;
     class procedure SetGradientPosition(FBrush: TBrush;
       X1, Y1, X2, Y2: Single); static;
@@ -58,6 +64,35 @@ begin
 
   FBrush.Gradient.StartPosition.Point :=
     TPointF.Create(0.5 - dx * 0.5, 0.5 - dy * 0.5);
+  FBrush.Gradient.StopPosition.Point :=
+    TPointF.Create(0.5 + dx * 0.5, 0.5 + dy * 0.5);
+end;
+
+class procedure TBrushHelper.ApplyLinearAngle(FBrush: TBrush;
+  FAngle, FWidth, FHeight: Single);
+var
+  dx, dy, Normalizer: Single;
+begin
+  if (FWidth <= 0) or (FHeight <= 0) then
+  begin
+    TBrushHelper.ApplyLinearAngle(FBrush, FAngle);
+    Exit;
+  end;
+
+  dx := Cos(DegToRad(FAngle)) / FWidth;
+  dy := Sin(DegToRad(FAngle)) / FHeight;
+
+  Normalizer := Max(Abs(dx), Abs(dy));
+
+  if Normalizer = 0 then
+    Exit;
+
+  dx := dx / Normalizer;
+  dy := dy / Normalizer;
+
+  FBrush.Gradient.StartPosition.Point :=
+    TPointF.Create(0.5 - dx * 0.5, 0.5 - dy * 0.5);
+
   FBrush.Gradient.StopPosition.Point :=
     TPointF.Create(0.5 + dx * 0.5, 0.5 + dy * 0.5);
 end;
