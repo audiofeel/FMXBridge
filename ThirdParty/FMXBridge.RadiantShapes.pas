@@ -4715,7 +4715,9 @@ procedure TFRadiantAlertTriangle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadAlertTriangle.Stroke.Kind := TBrushKind.Gradient;
   ControlRadAlertTriangle.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadAlertTriangle.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadAlertTriangle.Stroke, FAngle,
+    ControlRadAlertTriangle.Width, ControlRadAlertTriangle.Height);
 end;
 
 procedure TFRadiantAlertTriangle.StrokeGradientRadialAngle(FAngle: Single);
@@ -4735,7 +4737,6 @@ end;
 procedure TFRadiantAlertTriangle.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadAlertTriangle.Stroke.Kind := TBrushKind.Solid;
   ControlRadAlertTriangle.Stroke.Thickness := FThickness;
   ControlRadAlertTriangle.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadAlertTriangle.Stroke.Dash := TStrokeDash(Dash);
@@ -5014,7 +5015,9 @@ procedure TFRadiantArc.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadArc.Stroke.Kind := TBrushKind.Gradient;
   ControlRadArc.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadArc.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadArc.Stroke, FAngle,
+    ControlRadArc.Width, ControlRadArc.Height);
 end;
 
 procedure TFRadiantArc.StrokeGradientRadialAngle(FAngle: Single);
@@ -5033,7 +5036,6 @@ end;
 procedure TFRadiantArc.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadArc.Stroke.Kind := TBrushKind.Solid;
   ControlRadArc.Stroke.Thickness := FThickness;
   ControlRadArc.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadArc.Stroke.Dash := TStrokeDash(Dash);
@@ -5312,7 +5314,9 @@ procedure TFRadiantArrow.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadArrow.Stroke.Kind := TBrushKind.Gradient;
   ControlRadArrow.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadArrow.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadArrow.Stroke, FAngle,
+    ControlRadArrow.Width, ControlRadArrow.Height);
 end;
 
 procedure TFRadiantArrow.StrokeGradientRadialAngle(FAngle: Single);
@@ -5331,7 +5335,6 @@ end;
 procedure TFRadiantArrow.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadArrow.Stroke.Kind := TBrushKind.Solid;
   ControlRadArrow.Stroke.Thickness := FThickness;
   ControlRadArrow.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadArrow.Stroke.Dash := TStrokeDash(Dash);
@@ -5621,7 +5624,9 @@ procedure TFRadiantBanner.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadBanner.Stroke.Kind := TBrushKind.Gradient;
   ControlRadBanner.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadBanner.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadBanner.Stroke, FAngle,
+    ControlRadBanner.Width, ControlRadBanner.Height);
 end;
 
 procedure TFRadiantBanner.StrokeGradientRadialAngle(FAngle: Single);
@@ -5640,7 +5645,6 @@ end;
 procedure TFRadiantBanner.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadBanner.Stroke.Kind := TBrushKind.Solid;
   ControlRadBanner.Stroke.Thickness := FThickness;
   ControlRadBanner.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadBanner.Stroke.Dash := TStrokeDash(Dash);
@@ -5925,7 +5929,9 @@ procedure TFRadiantCallout.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadCallout.Stroke.Kind := TBrushKind.Gradient;
   ControlRadCallout.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadCallout.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadCallout.Stroke, FAngle,
+    ControlRadCallout.Width, ControlRadCallout.Height);
 end;
 
 procedure TFRadiantCallout.StrokeGradientRadialAngle(FAngle: Single);
@@ -5944,7 +5950,6 @@ end;
 procedure TFRadiantCallout.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadCallout.Stroke.Kind := TBrushKind.Solid;
   ControlRadCallout.Stroke.Thickness := FThickness;
   ControlRadCallout.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadCallout.Stroke.Dash := TStrokeDash(Dash);
@@ -6239,7 +6244,9 @@ procedure TFRadiantCapsule.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadCapsule.Stroke.Kind := TBrushKind.Gradient;
   ControlRadCapsule.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadCapsule.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadCapsule.Stroke, FAngle,
+    ControlRadCapsule.Width, ControlRadCapsule.Height);
 end;
 
 procedure TFRadiantCapsule.StrokeGradientRadialAngle(FAngle: Single);
@@ -6258,7 +6265,6 @@ end;
 procedure TFRadiantCapsule.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadCapsule.Stroke.Kind := TBrushKind.Solid;
   ControlRadCapsule.Stroke.Thickness := FThickness;
   ControlRadCapsule.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadCapsule.Stroke.Dash := TStrokeDash(Dash);
@@ -6532,7 +6538,9 @@ procedure TFRadiantCheck.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadCheck.Stroke.Kind := TBrushKind.Gradient;
   ControlRadCheck.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadCheck.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadCheck.Stroke, FAngle,
+    ControlRadCheck.Width, ControlRadCheck.Height);
 end;
 
 procedure TFRadiantCheck.StrokeGradientRadialAngle(FAngle: Single);
@@ -6551,7 +6559,6 @@ end;
 procedure TFRadiantCheck.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadCheck.Stroke.Kind := TBrushKind.Solid;
   ControlRadCheck.Stroke.Thickness := FThickness;
   ControlRadCheck.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadCheck.Stroke.Dash := TStrokeDash(Dash);
@@ -6829,7 +6836,9 @@ procedure TFRadiantChevron.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadChevron.Stroke.Kind := TBrushKind.Gradient;
   ControlRadChevron.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadChevron.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadChevron.Stroke, FAngle,
+    ControlRadChevron.Width, ControlRadChevron.Height);
 end;
 
 procedure TFRadiantChevron.StrokeGradientRadialAngle(FAngle: Single);
@@ -6848,7 +6857,6 @@ end;
 procedure TFRadiantChevron.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadChevron.Stroke.Kind := TBrushKind.Solid;
   ControlRadChevron.Stroke.Thickness := FThickness;
   ControlRadChevron.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadChevron.Stroke.Dash := TStrokeDash(Dash);
@@ -7129,7 +7137,9 @@ procedure TFRadiantChevronArrow.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadChevronArrow.Stroke.Kind := TBrushKind.Gradient;
   ControlRadChevronArrow.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadChevronArrow.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadChevronArrow.Stroke, FAngle,
+    ControlRadChevronArrow.Width, ControlRadChevronArrow.Height);
 end;
 
 procedure TFRadiantChevronArrow.StrokeGradientRadialAngle(FAngle: Single);
@@ -7149,7 +7159,6 @@ end;
 procedure TFRadiantChevronArrow.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadChevronArrow.Stroke.Kind := TBrushKind.Solid;
   ControlRadChevronArrow.Stroke.Thickness := FThickness;
   ControlRadChevronArrow.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadChevronArrow.Stroke.Dash := TStrokeDash(Dash);
@@ -7433,7 +7442,9 @@ procedure TFRadiantCircle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadCircle.Stroke.Kind := TBrushKind.Gradient;
   ControlRadCircle.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadCircle.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadCircle.Stroke, FAngle,
+    ControlRadCircle.Width, ControlRadCircle.Height);
 end;
 
 procedure TFRadiantCircle.StrokeGradientRadialAngle(FAngle: Single);
@@ -7452,7 +7463,6 @@ end;
 procedure TFRadiantCircle.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadCircle.Stroke.Kind := TBrushKind.Solid;
   ControlRadCircle.Stroke.Thickness := FThickness;
   ControlRadCircle.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadCircle.Stroke.Dash := TStrokeDash(Dash);
@@ -7722,7 +7732,9 @@ procedure TFRadiantDiamond.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadDiamond.Stroke.Kind := TBrushKind.Gradient;
   ControlRadDiamond.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadDiamond.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadDiamond.Stroke, FAngle,
+    ControlRadDiamond.Width, ControlRadDiamond.Height);
 end;
 
 procedure TFRadiantDiamond.StrokeGradientRadialAngle(FAngle: Single);
@@ -7741,7 +7753,6 @@ end;
 procedure TFRadiantDiamond.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadDiamond.Stroke.Kind := TBrushKind.Solid;
   ControlRadDiamond.Stroke.Thickness := FThickness;
   ControlRadDiamond.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadDiamond.Stroke.Dash := TStrokeDash(Dash);
@@ -8011,7 +8022,9 @@ procedure TFRadiantEllipse.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadEllipse.Stroke.Kind := TBrushKind.Gradient;
   ControlRadEllipse.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadEllipse.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadEllipse.Stroke, FAngle,
+    ControlRadEllipse.Width, ControlRadEllipse.Height);
 end;
 
 procedure TFRadiantEllipse.StrokeGradientRadialAngle(FAngle: Single);
@@ -8030,7 +8043,6 @@ end;
 procedure TFRadiantEllipse.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadEllipse.Stroke.Kind := TBrushKind.Solid;
   ControlRadEllipse.Stroke.Thickness := FThickness;
   ControlRadEllipse.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadEllipse.Stroke.Dash := TStrokeDash(Dash);
@@ -8299,7 +8311,9 @@ procedure TFRadiantFrame.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadFrame.Stroke.Kind := TBrushKind.Gradient;
   ControlRadFrame.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadFrame.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadFrame.Stroke, FAngle,
+    ControlRadFrame.Width, ControlRadFrame.Height);
 end;
 
 procedure TFRadiantFrame.StrokeGradientRadialAngle(FAngle: Single);
@@ -8318,7 +8332,6 @@ end;
 procedure TFRadiantFrame.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadFrame.Stroke.Kind := TBrushKind.Solid;
   ControlRadFrame.Stroke.Thickness := FThickness;
   ControlRadFrame.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadFrame.Stroke.Dash := TStrokeDash(Dash);
@@ -8595,7 +8608,9 @@ procedure TFRadiantGear.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadGear.Stroke.Kind := TBrushKind.Gradient;
   ControlRadGear.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadGear.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadGear.Stroke, FAngle,
+    ControlRadGear.Width, ControlRadGear.Height);
 end;
 
 procedure TFRadiantGear.StrokeGradientRadialAngle(FAngle: Single);
@@ -8614,7 +8629,6 @@ end;
 procedure TFRadiantGear.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadGear.Stroke.Kind := TBrushKind.Solid;
   ControlRadGear.Stroke.Thickness := FThickness;
   ControlRadGear.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadGear.Stroke.Dash := TStrokeDash(Dash);
@@ -8910,7 +8924,9 @@ procedure TFRadiantHexagon.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadHexagon.Stroke.Kind := TBrushKind.Gradient;
   ControlRadHexagon.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadHexagon.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadHexagon.Stroke, FAngle,
+    ControlRadHexagon.Width, ControlRadHexagon.Height);
 end;
 
 procedure TFRadiantHexagon.StrokeGradientRadialAngle(FAngle: Single);
@@ -8929,7 +8945,6 @@ end;
 procedure TFRadiantHexagon.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadHexagon.Stroke.Kind := TBrushKind.Solid;
   ControlRadHexagon.Stroke.Thickness := FThickness;
   ControlRadHexagon.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadHexagon.Stroke.Dash := TStrokeDash(Dash);
@@ -9198,7 +9213,9 @@ procedure TFRadiantLine.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadLine.Stroke.Kind := TBrushKind.Gradient;
   ControlRadLine.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadLine.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadLine.Stroke, FAngle,
+    ControlRadLine.Width, ControlRadLine.Height);
 end;
 
 procedure TFRadiantLine.StrokeGradientRadialAngle(FAngle: Single);
@@ -9217,7 +9234,6 @@ end;
 procedure TFRadiantLine.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadLine.Stroke.Kind := TBrushKind.Solid;
   ControlRadLine.Stroke.Thickness := FThickness;
   ControlRadLine.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadLine.Stroke.Dash := TStrokeDash(Dash);
@@ -9511,7 +9527,9 @@ procedure TFRadiantMarker.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadMarker.Stroke.Kind := TBrushKind.Gradient;
   ControlRadMarker.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadMarker.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadMarker.Stroke, FAngle,
+    ControlRadMarker.Width, ControlRadMarker.Height);
 end;
 
 procedure TFRadiantMarker.StrokeGradientRadialAngle(FAngle: Single);
@@ -9530,7 +9548,6 @@ end;
 procedure TFRadiantMarker.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadMarker.Stroke.Kind := TBrushKind.Solid;
   ControlRadMarker.Stroke.Thickness := FThickness;
   ControlRadMarker.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadMarker.Stroke.Dash := TStrokeDash(Dash);
@@ -9817,7 +9834,9 @@ procedure TFRadiantMinus.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadMinus.Stroke.Kind := TBrushKind.Gradient;
   ControlRadMinus.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadMinus.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadMinus.Stroke, FAngle,
+    ControlRadMinus.Width, ControlRadMinus.Height);
 end;
 
 procedure TFRadiantMinus.StrokeGradientRadialAngle(FAngle: Single);
@@ -9836,7 +9855,6 @@ end;
 procedure TFRadiantMinus.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadMinus.Stroke.Kind := TBrushKind.Solid;
   ControlRadMinus.Stroke.Thickness := FThickness;
   ControlRadMinus.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadMinus.Stroke.Dash := TStrokeDash(Dash);
@@ -10113,7 +10131,9 @@ procedure TFRadiantNoRing.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadNoRing.Stroke.Kind := TBrushKind.Gradient;
   ControlRadNoRing.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadNoRing.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadNoRing.Stroke, FAngle,
+    ControlRadNoRing.Width, ControlRadNoRing.Height);
 end;
 
 procedure TFRadiantNoRing.StrokeGradientRadialAngle(FAngle: Single);
@@ -10132,7 +10152,6 @@ end;
 procedure TFRadiantNoRing.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadNoRing.Stroke.Kind := TBrushKind.Solid;
   ControlRadNoRing.Stroke.Thickness := FThickness;
   ControlRadNoRing.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadNoRing.Stroke.Dash := TStrokeDash(Dash);
@@ -10410,7 +10429,9 @@ procedure TFRadiantOctagon.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadOctagon.Stroke.Kind := TBrushKind.Gradient;
   ControlRadOctagon.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadOctagon.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadOctagon.Stroke, FAngle,
+    ControlRadOctagon.Width, ControlRadOctagon.Height);
 end;
 
 procedure TFRadiantOctagon.StrokeGradientRadialAngle(FAngle: Single);
@@ -10429,7 +10450,6 @@ end;
 procedure TFRadiantOctagon.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadOctagon.Stroke.Kind := TBrushKind.Solid;
   ControlRadOctagon.Stroke.Thickness := FThickness;
   ControlRadOctagon.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadOctagon.Stroke.Dash := TStrokeDash(Dash);
@@ -10702,7 +10722,9 @@ procedure TFRadiantParallelogram.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadParallelogram.Stroke.Kind := TBrushKind.Gradient;
   ControlRadParallelogram.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadParallelogram.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadParallelogram.Stroke, FAngle,
+    ControlRadParallelogram.Width, ControlRadParallelogram.Height);
 end;
 
 procedure TFRadiantParallelogram.StrokeGradientRadialAngle(FAngle: Single);
@@ -10722,7 +10744,6 @@ end;
 procedure TFRadiantParallelogram.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadParallelogram.Stroke.Kind := TBrushKind.Solid;
   ControlRadParallelogram.Stroke.Thickness := FThickness;
   ControlRadParallelogram.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadParallelogram.Stroke.Dash := TStrokeDash(Dash);
@@ -11002,7 +11023,9 @@ procedure TFRadiantPentagon.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadPentagon.Stroke.Kind := TBrushKind.Gradient;
   ControlRadPentagon.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadPentagon.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadPentagon.Stroke, FAngle,
+    ControlRadPentagon.Width, ControlRadPentagon.Height);
 end;
 
 procedure TFRadiantPentagon.StrokeGradientRadialAngle(FAngle: Single);
@@ -11021,7 +11044,6 @@ end;
 procedure TFRadiantPentagon.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadPentagon.Stroke.Kind := TBrushKind.Solid;
   ControlRadPentagon.Stroke.Thickness := FThickness;
   ControlRadPentagon.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadPentagon.Stroke.Dash := TStrokeDash(Dash);
@@ -11290,7 +11312,9 @@ procedure TFRadiantPlus.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadPlus.Stroke.Kind := TBrushKind.Gradient;
   ControlRadPlus.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadPlus.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadPlus.Stroke, FAngle,
+    ControlRadPlus.Width, ControlRadPlus.Height);
 end;
 
 procedure TFRadiantPlus.StrokeGradientRadialAngle(FAngle: Single);
@@ -11309,7 +11333,6 @@ end;
 procedure TFRadiantPlus.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadPlus.Stroke.Kind := TBrushKind.Solid;
   ControlRadPlus.Stroke.Thickness := FThickness;
   ControlRadPlus.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadPlus.Stroke.Dash := TStrokeDash(Dash);
@@ -11587,7 +11610,9 @@ procedure TFRadiantPointer.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadPointer.Stroke.Kind := TBrushKind.Gradient;
   ControlRadPointer.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadPointer.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadPointer.Stroke, FAngle,
+    ControlRadPointer.Width, ControlRadPointer.Height);
 end;
 
 procedure TFRadiantPointer.StrokeGradientRadialAngle(FAngle: Single);
@@ -11606,7 +11631,6 @@ end;
 procedure TFRadiantPointer.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadPointer.Stroke.Kind := TBrushKind.Solid;
   ControlRadPointer.Stroke.Thickness := FThickness;
   ControlRadPointer.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadPointer.Stroke.Dash := TStrokeDash(Dash);
@@ -11887,7 +11911,9 @@ procedure TFRadiantRectangle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadRectangle.Stroke.Kind := TBrushKind.Gradient;
   ControlRadRectangle.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadRectangle.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadRectangle.Stroke, FAngle,
+    ControlRadRectangle.Width, ControlRadRectangle.Height);
 end;
 
 procedure TFRadiantRectangle.StrokeGradientRadialAngle(FAngle: Single);
@@ -11906,7 +11932,6 @@ end;
 procedure TFRadiantRectangle.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadRectangle.Stroke.Kind := TBrushKind.Solid;
   ControlRadRectangle.Stroke.Thickness := FThickness;
   ControlRadRectangle.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadRectangle.Stroke.Dash := TStrokeDash(Dash);
@@ -12189,7 +12214,9 @@ procedure TFRadiantRing.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadRing.Stroke.Kind := TBrushKind.Gradient;
   ControlRadRing.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadRing.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadRing.Stroke, FAngle,
+    ControlRadRing.Width, ControlRadRing.Height);
 end;
 
 procedure TFRadiantRing.StrokeGradientRadialAngle(FAngle: Single);
@@ -12208,7 +12235,6 @@ end;
 procedure TFRadiantRing.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadRing.Stroke.Kind := TBrushKind.Solid;
   ControlRadRing.Stroke.Thickness := FThickness;
   ControlRadRing.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadRing.Stroke.Dash := TStrokeDash(Dash);
@@ -12490,7 +12516,9 @@ procedure TFRadiantSector.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadSector.Stroke.Kind := TBrushKind.Gradient;
   ControlRadSector.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadSector.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadSector.Stroke, FAngle,
+    ControlRadSector.Width, ControlRadSector.Height);
 end;
 
 procedure TFRadiantSector.StrokeGradientRadialAngle(FAngle: Single);
@@ -12509,7 +12537,6 @@ end;
 procedure TFRadiantSector.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadSector.Stroke.Kind := TBrushKind.Solid;
   ControlRadSector.Stroke.Thickness := FThickness;
   ControlRadSector.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadSector.Stroke.Dash := TStrokeDash(Dash);
@@ -12800,7 +12827,9 @@ procedure TFRadiantSectorRing.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadSectorRing.Stroke.Kind := TBrushKind.Gradient;
   ControlRadSectorRing.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadSectorRing.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadSectorRing.Stroke, FAngle,
+    ControlRadSectorRing.Width, ControlRadSectorRing.Height);
 end;
 
 procedure TFRadiantSectorRing.StrokeGradientRadialAngle(FAngle: Single);
@@ -12819,7 +12848,6 @@ end;
 procedure TFRadiantSectorRing.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadSectorRing.Stroke.Kind := TBrushKind.Solid;
   ControlRadSectorRing.Stroke.Thickness := FThickness;
   ControlRadSectorRing.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadSectorRing.Stroke.Dash := TStrokeDash(Dash);
@@ -13106,7 +13134,9 @@ procedure TFRadiantShield.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadShield.Stroke.Kind := TBrushKind.Gradient;
   ControlRadShield.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadShield.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadShield.Stroke, FAngle,
+    ControlRadShield.Width, ControlRadShield.Height);
 end;
 
 procedure TFRadiantShield.StrokeGradientRadialAngle(FAngle: Single);
@@ -13125,7 +13155,6 @@ end;
 procedure TFRadiantShield.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadShield.Stroke.Kind := TBrushKind.Solid;
   ControlRadShield.Stroke.Thickness := FThickness;
   ControlRadShield.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadShield.Stroke.Dash := TStrokeDash(Dash);
@@ -13399,7 +13428,9 @@ procedure TFRadiantSquare.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadSquare.Stroke.Kind := TBrushKind.Gradient;
   ControlRadSquare.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadSquare.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadSquare.Stroke, FAngle,
+    ControlRadSquare.Width, ControlRadSquare.Height);
 end;
 
 procedure TFRadiantSquare.StrokeGradientRadialAngle(FAngle: Single);
@@ -13418,7 +13449,6 @@ end;
 procedure TFRadiantSquare.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadSquare.Stroke.Kind := TBrushKind.Solid;
   ControlRadSquare.Stroke.Thickness := FThickness;
   ControlRadSquare.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadSquare.Stroke.Dash := TStrokeDash(Dash);
@@ -13687,7 +13717,9 @@ procedure TFRadiantStar.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadStar.Stroke.Kind := TBrushKind.Gradient;
   ControlRadStar.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadStar.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadStar.Stroke, FAngle,
+    ControlRadStar.Width, ControlRadStar.Height);
 end;
 
 procedure TFRadiantStar.StrokeGradientRadialAngle(FAngle: Single);
@@ -13706,7 +13738,6 @@ end;
 procedure TFRadiantStar.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadStar.Stroke.Kind := TBrushKind.Solid;
   ControlRadStar.Stroke.Thickness := FThickness;
   ControlRadStar.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadStar.Stroke.Dash := TStrokeDash(Dash);
@@ -13985,7 +14016,9 @@ procedure TFRadiantTag.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadTag.Stroke.Kind := TBrushKind.Gradient;
   ControlRadTag.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadTag.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadTag.Stroke, FAngle,
+    ControlRadTag.Width, ControlRadTag.Height);
 end;
 
 procedure TFRadiantTag.StrokeGradientRadialAngle(FAngle: Single);
@@ -14004,7 +14037,6 @@ end;
 procedure TFRadiantTag.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadTag.Stroke.Kind := TBrushKind.Solid;
   ControlRadTag.Stroke.Thickness := FThickness;
   ControlRadTag.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadTag.Stroke.Dash := TStrokeDash(Dash);
@@ -14293,7 +14325,9 @@ procedure TFRadiantTrapezoid.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadTrapezoid.Stroke.Kind := TBrushKind.Gradient;
   ControlRadTrapezoid.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadTrapezoid.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadTrapezoid.Stroke, FAngle,
+    ControlRadTrapezoid.Width, ControlRadTrapezoid.Height);
 end;
 
 procedure TFRadiantTrapezoid.StrokeGradientRadialAngle(FAngle: Single);
@@ -14312,7 +14346,6 @@ end;
 procedure TFRadiantTrapezoid.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadTrapezoid.Stroke.Kind := TBrushKind.Solid;
   ControlRadTrapezoid.Stroke.Thickness := FThickness;
   ControlRadTrapezoid.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadTrapezoid.Stroke.Dash := TStrokeDash(Dash);
@@ -14587,7 +14620,9 @@ procedure TFRadiantTriangle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadTriangle.Stroke.Kind := TBrushKind.Gradient;
   ControlRadTriangle.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadTriangle.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadTriangle.Stroke, FAngle,
+    ControlRadTriangle.Width, ControlRadTriangle.Height);
 end;
 
 procedure TFRadiantTriangle.StrokeGradientRadialAngle(FAngle: Single);
@@ -14606,7 +14641,6 @@ end;
 procedure TFRadiantTriangle.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadTriangle.Stroke.Kind := TBrushKind.Solid;
   ControlRadTriangle.Stroke.Thickness := FThickness;
   ControlRadTriangle.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadTriangle.Stroke.Dash := TStrokeDash(Dash);
@@ -14889,7 +14923,9 @@ procedure TFRadiantX.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRadX.Stroke.Kind := TBrushKind.Gradient;
   ControlRadX.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRadX.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRadX.Stroke, FAngle,
+    ControlRadX.Width, ControlRadX.Height);
 end;
 
 procedure TFRadiantX.StrokeGradientRadialAngle(FAngle: Single);
@@ -14908,7 +14944,6 @@ end;
 procedure TFRadiantX.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRadX.Stroke.Kind := TBrushKind.Solid;
   ControlRadX.Stroke.Thickness := FThickness;
   ControlRadX.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRadX.Stroke.Dash := TStrokeDash(Dash);
