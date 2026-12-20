@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-18-12
+//  Last Updated : 2026-20-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -9401,8 +9401,10 @@ type
     '{73CFA424-DFEC-44AD-AFC5-B5EB4F239057}'
     procedure SetAppInfo(const AppID, AppName, IconFile: WideString);
     procedure Show(const Title, MessageText: WideString);
-    procedure ShowImage(const Title, MessageText, ImageFile: WideString);
-    procedure ShowLogo(const Title, MessageText, ImageFile: WideString);
+    procedure ShowImage(const Title, MessageText,
+      ImageFile: WideString);
+    procedure ShowLogo(const Title, MessageText,
+      ImageFile: WideString);
   end;
 
 function InitToastHandle: FToast;
@@ -9498,7 +9500,10 @@ type
 
   FFAExtract = interface(IUnknown)
     '{3C62957E-BC3C-4B88-A87E-CF81C955B1F6}'
-    function AddArchive(const ArchiveName, Password: WideString): Integer;
+    function AddArchive(const ArchiveName, Password: WideString)
+      : Integer;
+    function AddArchiveFolder(const ArchiveName, Password, FolderInArchive
+      : WideString): Integer;
     function ClearArchives: Integer;
     function GetArchiveCount: Integer;
     function ExtractAll(const OutputDirectory: WideString;
@@ -9515,10 +9520,10 @@ type
     procedure Pause;
     procedure Resume;
     function IsPaused: Boolean;
-    function GetArchiveInfo(Index: Integer;
-      var Info: TFAExtractArchiveInfo): Integer;
-    function AddArchiveFolder(const ArchiveName, Password,
-      FolderInArchive: WideString): Integer;
+    function GetArchiveInfo(Index: Integer; var Info: TFAExtractArchiveInfo)
+      : Integer;
+    function GetCompletedFileCount: Integer;
+    function GetCompletedFile(Index: Integer): WideString;
   end;
 
 function InitFAExtract: FFAExtract;
