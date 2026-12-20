@@ -911,6 +911,7 @@ type
       FontColor: TAlphaColor); stdcall;
     procedure TextSetting(FWordWrap: Boolean;
       FHorzAlign, FVertAlign: TTextAlign); stdcall;
+    procedure FontStyle(FStyle: TFontStyles); stdcall;
     procedure Color(FontColor: TAlphaColor); stdcall;
     procedure Opacity(FOpacity: Single); stdcall;
     procedure RotationAngle(FValue: Single); stdcall;
@@ -963,6 +964,7 @@ type
       FontColor: TAlphaColor); stdcall;
     procedure TextSetting(FWordWrap: Boolean;
       FHorzAlign, FVertAlign: TTextAlign); stdcall;
+    procedure FontStyle(FStyle: TFontStyles); stdcall;
     procedure Color(FontColor: TAlphaColor); stdcall;
     procedure Opacity(FOpacity: Single); stdcall;
     procedure RotationAngle(FValue: Single); stdcall;
@@ -1803,7 +1805,9 @@ procedure TFRectangle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRectangle.Stroke.Kind := TBrushKind.Gradient;
   ControlRectangle.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRectangle.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRectangle.Stroke, FAngle,
+    ControlRectangle.Width, ControlRectangle.Height);
 end;
 
 procedure TFRectangle.StrokeGradientRadialAngle(FAngle: Single);
@@ -1822,7 +1826,6 @@ end;
 procedure TFRectangle.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRectangle.Stroke.Kind := TBrushKind.Solid;
   ControlRectangle.Stroke.Thickness := FThickness;
   ControlRectangle.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRectangle.Stroke.Dash := TStrokeDash(Dash);
@@ -2110,7 +2113,9 @@ procedure TFRoundRect.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlRoundRect.Stroke.Kind := TBrushKind.Gradient;
   ControlRoundRect.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlRoundRect.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlRoundRect.Stroke, FAngle,
+    ControlRoundRect.Width, ControlRoundRect.Height);
 end;
 
 procedure TFRoundRect.StrokeGradientRadialAngle(FAngle: Single);
@@ -2129,7 +2134,6 @@ end;
 procedure TFRoundRect.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlRoundRect.Stroke.Kind := TBrushKind.Solid;
   ControlRoundRect.Stroke.Thickness := FThickness;
   ControlRoundRect.Stroke.Cap := TStrokeCap(CapStyle);
   ControlRoundRect.Stroke.Dash := TStrokeDash(Dash);
@@ -2406,7 +2410,9 @@ procedure TFEllipse.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlEllipse.Stroke.Kind := TBrushKind.Gradient;
   ControlEllipse.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlEllipse.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlEllipse.Stroke, FAngle,
+    ControlEllipse.Width, ControlEllipse.Height);
 end;
 
 procedure TFEllipse.StrokeGradientRadialAngle(FAngle: Single);
@@ -2425,7 +2431,6 @@ end;
 procedure TFEllipse.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlEllipse.Stroke.Kind := TBrushKind.Solid;
   ControlEllipse.Stroke.Thickness := FThickness;
   ControlEllipse.Stroke.Cap := TStrokeCap(CapStyle);
   ControlEllipse.Stroke.Dash := TStrokeDash(Dash);
@@ -2697,7 +2702,9 @@ procedure TFCircle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlCircle.Stroke.Kind := TBrushKind.Gradient;
   ControlCircle.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlCircle.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlCircle.Stroke, FAngle,
+    ControlCircle.Width, ControlCircle.Height);
 end;
 
 procedure TFCircle.StrokeGradientRadialAngle(FAngle: Single);
@@ -2716,7 +2723,6 @@ end;
 procedure TFCircle.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlCircle.Stroke.Kind := TBrushKind.Solid;
   ControlCircle.Stroke.Thickness := FThickness;
   ControlCircle.Stroke.Cap := TStrokeCap(CapStyle);
   ControlCircle.Stroke.Dash := TStrokeDash(Dash);
@@ -2988,7 +2994,9 @@ procedure TFArc.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlArc.Stroke.Kind := TBrushKind.Gradient;
   ControlArc.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlArc.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlArc.Stroke, FAngle,
+    ControlArc.Width, ControlArc.Height);
 end;
 
 procedure TFArc.StrokeGradientRadialAngle(FAngle: Single);
@@ -3007,7 +3015,6 @@ end;
 procedure TFArc.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlArc.Stroke.Kind := TBrushKind.Solid;
   ControlArc.Stroke.Thickness := FThickness;
   ControlArc.Stroke.Cap := TStrokeCap(CapStyle);
   ControlArc.Stroke.Dash := TStrokeDash(Dash);
@@ -3297,7 +3304,9 @@ procedure TFPie.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlPie.Stroke.Kind := TBrushKind.Gradient;
   ControlPie.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlPie.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlPie.Stroke, FAngle,
+    ControlPie.Width, ControlPie.Height);
 end;
 
 procedure TFPie.StrokeGradientRadialAngle(FAngle: Single);
@@ -3316,7 +3325,6 @@ end;
 procedure TFPie.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlPie.Stroke.Kind := TBrushKind.Solid;
   ControlPie.Stroke.Thickness := FThickness;
   ControlPie.Stroke.Cap := TStrokeCap(CapStyle);
   ControlPie.Stroke.Dash := TStrokeDash(Dash);
@@ -3562,6 +3570,11 @@ begin
   ControlText.TextSettings.HorzAlign := TTextAlign(FHorzAlign);
   ControlText.TextSettings.VertAlign := TTextAlign(FVertAlign);
   ControlText.TextSettings.WordWrap := FWordWrap;
+end;
+
+procedure TFText.FontStyle(FStyle: TFontStyles);
+begin
+  ControlText.TextSettings.Font.Style := TFontStyles(FStyle);
 end;
 
 procedure TFText.Color(FontColor: TAlphaColor);
@@ -3859,7 +3872,9 @@ procedure TFPath.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlPath.Stroke.Kind := TBrushKind.Gradient;
   ControlPath.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlPath.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlPath.Stroke, FAngle,
+    ControlPath.Width, ControlPath.Height);
 end;
 
 procedure TFPath.StrokeGradientRadialAngle(FAngle: Single);
@@ -3878,7 +3893,6 @@ end;
 procedure TFPath.StrokeSetting(FThickness: Single; CapStyle: TStrokeCap;
   Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlPath.Stroke.Kind := TBrushKind.Solid;
   ControlPath.Stroke.Thickness := FThickness;
   ControlPath.Stroke.Cap := TStrokeCap(CapStyle);
   ControlPath.Stroke.Dash := TStrokeDash(Dash);
@@ -4413,7 +4427,9 @@ procedure TFCalloutRectangle.StrokeGradientLinearAngle(FAngle: Single);
 begin
   ControlCalloutRect.Stroke.Kind := TBrushKind.Gradient;
   ControlCalloutRect.Stroke.Gradient.Style := TGradientStyle.Linear;
-  TBrushHelper.ApplyLinearAngle(ControlCalloutRect.Stroke, FAngle);
+
+  TBrushHelper.ApplyLinearAngle(ControlCalloutRect.Stroke, FAngle,
+    ControlCalloutRect.Width, ControlCalloutRect.Height);
 end;
 
 procedure TFCalloutRectangle.StrokeGradientRadialAngle(FAngle: Single);
@@ -4432,7 +4448,6 @@ end;
 procedure TFCalloutRectangle.StrokeSetting(FThickness: Single;
   CapStyle: TStrokeCap; Dash: TStrokeDash; Join: TStrokeJoin);
 begin
-  ControlCalloutRect.Stroke.Kind := TBrushKind.Solid;
   ControlCalloutRect.Stroke.Thickness := FThickness;
   ControlCalloutRect.Stroke.Cap := TStrokeCap(CapStyle);
   ControlCalloutRect.Stroke.Dash := TStrokeDash(Dash);
