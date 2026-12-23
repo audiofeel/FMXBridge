@@ -5,7 +5,7 @@
 // =============================================================================
 
 #if VER < 0x07000000
-  #error FMXBridge requires Inno Setup version 7.0.0 or higher to compile.
+  #error FMXBridge requires Inno Setup version 7.1.1 or higher to compile.
 #endif
 
 [Code]
