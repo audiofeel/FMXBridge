@@ -1,7 +1,8 @@
 
+[Code]
 function FAExtractManifestPath(const ADirectory: String): String;
 begin
-    Result := AddBackslash(ADirectory) + '.faextract-manifest-' + '{#SetupSetting("AppId")}';
+  Result := AddBackslash(ADirectory) + '.faextract-manifest-' + '{#SetupSetting("AppId")}';
 end;
 
 function FAExtractManifestIsSafePath(const Value: String): Boolean;
@@ -19,15 +20,12 @@ begin
   if S = '' then
     Exit;
 
-  { Манифест содержит только относительные пути внутри app. }
   if PathIsRooted(S) or (Pos(':', S) > 0) then
     Exit;
 
-  { Имена файлов в манифесте хранятся построчно. }
   if (Pos(#13, S) > 0) or (Pos(#10, S) > 0) then
     Exit;
 
-  { Не допускаем выход из каталога установки через '..'. }
   SegmentStart := 1;
 
   for I := 1 to Length(S) + 1 do
@@ -51,9 +49,7 @@ begin
   Result := True;
 end;
 
-function FAExtractManifestSave(
-  const AExtractor: FFAExtract;
-  const ADirectory: String): Boolean;
+function FAExtractManifestSave(const AExtractor: FFAExtract; const ADirectory: String): Boolean;
 var
   ManifestPath: String;
   RelativePath: String;
@@ -76,7 +72,6 @@ begin
     List.Sorted := True;
     List.Duplicates := dupIgnore;
 
-    { Сохраняем записи предыдущей установки при обновлении. }
     if FileExists(ManifestPath) then
     begin
       if not LoadStringsFromFile(ManifestPath, ExistingFiles) then
@@ -91,13 +86,11 @@ begin
       end;
     end;
 
-    { Добавляем файлы, завершённые в текущем запуске FAExtract. }
     Count := AExtractor.GetCompletedFileCount;
 
     for I := 0 to Count - 1 do
     begin
-      RelativePath := PathNormalizeSlashes(
-        AExtractor.GetCompletedFile(I));
+      RelativePath := PathNormalizeSlashes(AExtractor.GetCompletedFile(I));
 
       if FAExtractManifestIsSafePath(RelativePath) then
         List.Add(RelativePath);
@@ -114,10 +107,56 @@ begin
     for I := 0 to List.Count - 1 do
       ManifestFiles[I] := List[I];
 
-    Result := SaveStringsToUTF8FileWithoutBOM(
-      ManifestPath, ManifestFiles, False);
+    Result := SaveStringsToUTF8FileWithoutBOM(ManifestPath, ManifestFiles, False);
   finally
     List.Free;
+  end;
+end;
+
+procedure FAExtractManifestUninstallCompleted(const AExtractor: FFAExtract; const ADirectory: String);
+var
+  AppDir: String;
+  AppDirPrefix: String;
+  RelativePath: String;
+  FullPath: String;
+  ParentDir: String;
+  Count: Integer;
+  I: Integer;
+begin
+  if AExtractor = nil then
+    Exit;
+
+  AppDir := ExpandFileName(ADirectory);
+  AppDirPrefix := AddBackslash(AppDir);
+  Count := AExtractor.GetCompletedFileCount;
+
+  if Count <= 0 then
+    Exit;
+
+  for I := 0 to Count - 1 do
+  begin
+    RelativePath := PathNormalizeSlashes(AExtractor.GetCompletedFile(I));
+
+    if not FAExtractManifestIsSafePath(RelativePath) then
+      Continue;
+
+    FullPath := ExpandFileName(PathCombine(AppDir, RelativePath));
+
+    if not PathStartsWith(FullPath, AppDirPrefix, True) then
+      Continue;
+
+    if FileExists(FullPath) then
+      DeleteFile(FullPath);
+
+    ParentDir := ExtractFileDir(FullPath);
+
+    while (ParentDir <> '') and not PathSame(ParentDir, AppDir) do
+    begin
+      if not RemoveDir(ParentDir) then
+        Break;
+
+      ParentDir := ExtractFileDir(ParentDir);
+    end;
   end;
 end;
 
@@ -148,14 +187,12 @@ begin
 
     FullPath := ExpandFileName(PathCombine(AppDir, RelativePath));
 
-    { Дополнительно проверяем, что итоговый путь остаётся внутри app. }
     if not PathStartsWith(FullPath, AppDirPrefix, True) then
       Continue;
 
     if FileExists(FullPath) then
       DeleteFile(FullPath);
 
-    { Удаляем только пустые каталоги, не затрагивая чужие файлы. }
     ParentDir := ExtractFileDir(FullPath);
 
     while (ParentDir <> '') and not PathSame(ParentDir, AppDir) do
