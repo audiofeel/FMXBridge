@@ -509,7 +509,7 @@ begin
   if Result <> FHASH_OK then
     Exit;
 
-  FTaskID := HXB_CreateVerifyBatch(FAlgorithm, HASH_DEFAULT_BUFFER_KB);
+  FTaskID := HXB_CreateVerifyBatch(FAlgorithm, 64);
   if FTaskID <= 0 then
   begin
     Result := FTaskID;
