@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <meta name="description" content="FMXBridge — Delphi DLL that exposes FireMonkey UI, graphics and Windows integration to Inno Setup Pascal Script.">
+  <title>FMXBridge — FireMonkey for Inno Setup</title>
+  <link rel="icon" href="../Examples/Files/setup.ico">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="page-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="../Examples/Files/setup.ico" alt="" width="34" height="34">
+      <span>FMXBridge</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#examples" data-i18n="navExamples">Examples</a>
+      <a href="#getting-started" data-i18n="navStart">Getting started</a>
+      <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+    </nav>
+    <div class="top-actions">
+      <button class="text-button" id="languageToggle" type="button" aria-label="Switch language">RU</button>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme"><span id="themeGlyph">☼</span></button>
+      <a class="github-link" href="https://github.com/audiofeel/FMXBridge" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">DELPHI · FIREMONKEY · INNO SETUP 7</span></div>
+        <h1 data-i18n="heroTitle">Bring <em>FireMonkey</em><br>interfaces to Inno Setup.</h1>
+        <p class="hero-lead" data-i18n="heroLead">FMXBridge is a Delphi DLL that gives Windows installers access to FMX forms, controls, graphics, effects and native Windows integration through Pascal Script.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#getting-started" data-i18n="getStarted">Get started <span>→</span></a>
+          <a class="button button-secondary" href="https://github.com/audiofeel/FMXBridge/tree/master/Examples" target="_blank" rel="noreferrer" data-i18n="browseExamples">Browse examples</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>Win32</b> / <b>Win64</b></span>
+          <span class="meta-dot"></span>
+          <span data-i18n="metaInno">Inno Setup 7+</span>
+          <span class="meta-dot"></span>
+          <span data-i18n="metaSource">Open source</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-window">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>FMXBridge · Demo</span><span class="window-status">● <b data-i18n="running">RUNNING</b></span></div>
+          <div class="demo-ui">
+            <aside class="demo-side"><div class="side-mark">F</div><div class="side-line active"></div><div class="side-line"></div><div class="side-line"></div><div class="side-line"></div></aside>
+            <div class="demo-content">
+              <div class="demo-heading"><div><small data-i18n="demoPreview">INTERFACE PREVIEW</small><h3 data-i18n="demoTitle">A native-feeling installer UI</h3></div><span class="demo-tag">FMX</span></div>
+              <div class="demo-card"><div class="fake-label" data-i18n="demoProgress">Installation progress</div><div class="progress"><span></span></div><div class="progress-foot"><span data-i18n="demoExtracting">Extracting files…</span><b>68%</b></div></div>
+              <div class="demo-row"><div class="demo-tile"><span class="tile-icon">◈</span><b data-i18n="tileControls">Controls</b><small data-i18n="tileControlsSub">Forms & widgets</small></div><div class="demo-tile"><span class="tile-icon">✧</span><b data-i18n="tileGraphics">Graphics</b><small data-i18n="tileGraphicsSub">2D & 3D rendering</small></div></div>
+              <div class="demo-bottom"><span data-i18n="demoConnected">● Connected to Inno Setup</span><span>FMXBridge.dll</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip chip-one"><span>↗</span> <b>Pascal Script</b></div>
+        <div class="float-chip chip-two"><span class="chip-green">●</span> <b>Delphi DLL</b></div>
+      </div>
+    </section>
+
+    <section class="stats wrap">
+      <div><strong>56</strong><span data-i18n="statExamples">Inno Setup examples</span></div>
+      <div><strong>14</strong><span data-i18n="statSkia">Skia4Delphi examples</span></div>
+      <div><strong>2</strong><span data-i18n="statArch">Target architectures</span></div>
+      <div><strong>1</strong><span data-i18n="statBridge">Unified bridge DLL</span></div>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="capEyebrow">CAPABILITIES</div><h2 data-i18n="capTitle">More than custom installer forms.</h2></div><p data-i18n="capLead">A broad set of FMX and Windows capabilities exposed through a Pascal Script-friendly interface.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">▣</div><h3 data-i18n="f1t">Forms & Windows</h3><p data-i18n="f1p">Main and dialog forms, custom title bars, window controls, DWM integration and taskbar features.</p><span>01</span></article>
+        <article class="feature-card"><div class="feature-icon">◐</div><h3 data-i18n="f2t">Window appearance</h3><p data-i18n="f2p">Mica, Acrylic, blur, glass surfaces, dark mode, border colors and rounded corners.</p><span>02</span></article>
+        <article class="feature-card"><div class="feature-icon">▦</div><h3 data-i18n="f3t">FMX controls</h3><p data-i18n="f3p">Buttons, inputs, lists, trees, menus, tabs, progress indicators and TStringGrid-based tables.</p><span>03</span></article>
+        <article class="feature-card"><div class="feature-icon">✧</div><h3 data-i18n="f4t">Animation & effects</h3><p data-i18n="f4p">Property animations, transitions, visual effects and custom-drawn controls.</p><span>04</span></article>
+        <article class="feature-card"><div class="feature-icon">⬡</div><h3 data-i18n="f5t">2D & 3D graphics</h3><p data-i18n="f5p">Shapes, text, paths, viewports, cameras, lights, models and materials.</p><span>05</span></article>
+        <article class="feature-card"><div class="feature-icon">▤</div><h3 data-i18n="f6t">Text & documents</h3><p data-i18n="f6p">Markdown and RTF viewers, typed text, selection, search and copy support.</p><span>06</span></article>
+        <article class="feature-card"><div class="feature-icon">▧</div><h3 data-i18n="f7t">Images & media</h3><p data-i18n="f7p">Raster, SVG, GIF and WebP images, animation, MP3 playback and video integration.</p><span>07</span></article>
+        <article class="feature-card"><div class="feature-icon">⌘</div><h3 data-i18n="f8t">System utilities</h3><p data-i18n="f8p">System and storage information, file operations, downloads, dialogs and timers.</p><span>08</span></article>
+        <article class="feature-card"><div class="feature-icon">⌁</div><h3 data-i18n="f9t">Hashing & notifications</h3><p data-i18n="f9p">BLAKE3-256 file verification, manifest checks and Windows toast notifications.</p><span>09</span></article>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="wrap showcase-inner">
+        <div class="showcase-copy"><div class="eyebrow" data-i18n="showEyebrow">BUILT FOR REAL INSTALLERS</div><h2 data-i18n="showTitle">Native Windows integration.<br><em>Flexible FMX presentation.</em></h2><p data-i18n="showLead">FMXBridge runs inside the Inno Setup process and connects FireMonkey UI with the host installer window. Use it to build custom setup experiences without replacing Inno Setup's installation engine.</p><a class="inline-link" href="https://github.com/audiofeel/FMXBridge/blob/master/FMXBridge-Help.html" target="_blank" rel="noreferrer" data-i18n="readGuide">Read the integration guide ↗</a></div>
+        <div class="showcase-image"><img src="../Examples/Files/Images/hero.jpg" alt="FMXBridge example interface"><div class="image-caption"><span data-i18n="caption">Example interface built with FMXBridge</span><span>FMX / Windows</span></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="examples">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="examplesEyebrow">EXAMPLE PROJECTS</div><h2 data-i18n="examplesTitle">Explore the building blocks.</h2></div><a class="inline-link" href="https://github.com/audiofeel/FMXBridge/tree/master/Examples" target="_blank" rel="noreferrer" data-i18n="allExamples">All examples on GitHub ↗</a></div>
+      <div class="example-grid">
+        <a class="example-card" href="https://github.com/audiofeel/FMXBridge/blob/master/Examples/Example_Grids.iss" target="_blank" rel="noreferrer"><div class="example-art art-grid"><div class="mini-table"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="example-info"><span>CONTROLS</span><h3>TStringGrid</h3><p data-i18n="exGrid">Typed columns, cell editing and custom drawing.</p></div><b>↗</b></a>
+        <a class="example-card" href="https://github.com/audiofeel/FMXBridge/blob/master/Examples/Example_Unpack.iss" target="_blank" rel="noreferrer"><div class="example-art art-progress"><div class="mini-progress"><span></span></div><div class="mini-progress short"><span></span></div><div class="mini-lines"></div></div><div class="example-info"><span>INSTALLATION</span><h3 data-i18n="exUnpackTitle">Archive extraction</h3><p data-i18n="exUnpack">Progress, speed, ETA, pause and cancellation.</p></div><b>↗</b></a>
+        <a class="example-card" href="https://github.com/audiofeel/FMXBridge/blob/master/Examples/Example_RTFViewer.iss" target="_blank" rel="noreferrer"><div class="example-art art-doc"><div class="doc-lines"><i></i><i></i><i></i><i></i><i></i></div></div><div class="example-info"><span>DOCUMENTS</span><h3>RTF Viewer</h3><p data-i18n="exRtf">Display rich text inside a custom installer window.</p></div><b>↗</b></a>
+        <a class="example-card" href="https://github.com/audiofeel/FMXBridge/blob/master/Examples/Example_TrayIcon.iss" target="_blank" rel="noreferrer"><div class="example-art art-tray"><div class="tray-symbol">⌑</div><div class="tray-pop">FMXBridge</div></div><div class="example-info"><span>WINDOWS</span><h3>Tray Icon</h3><p data-i18n="exTray">Hide and restore an FMX window from the system tray.</p></div><b>↗</b></a>
+        <a class="example-card" href="https://github.com/audiofeel/FMXBridge/blob/master/Examples/Example_Markdown.iss" target="_blank" rel="noreferrer"><div class="example-art art-markdown"><div class="md-mark">M↓</div><div class="md-lines"><i></i><i></i><i></i></div></div><div class="example-info"><span>TEXT</span><h3>Markdown Viewer</h3><p data-i18n="exMarkdown">Render Markdown content with a dedicated viewer.</p></div><b>↗</b></a>
+        <a class="example-card" href="https://github.com/audiofeel/FMXBridge/blob/master/Examples/Skia/Example_SkiaShowcase.iss" target="_blank" rel="noreferrer"><div class="example-art art-skia"><div class="skia-symbol">S</div><div class="skia-orbit"></div></div><div class="example-info"><span>SKIA4DELPHI</span><h3>Skia Showcase</h3><p data-i18n="exSkia">Explore Skia-powered rendering and visual effects.</p></div><b>↗</b></a>
+      </div>
+    </section>
+
+    <section class="section wrap start-section" id="getting-started">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="startEyebrow">GETTING STARTED</div><h2 data-i18n="startTitle">From source to installer UI.</h2></div><p data-i18n="startLead">The repository contains the DLL project, Pascal Script declarations and ready-to-study ISS examples.</p></div>
+      <div class="steps">
+        <article><span>01</span><h3 data-i18n="step1t">Build the DLL</h3><p data-i18n="step1p">Open FMXBridge.dproj in RAD Studio. Build Release for Win32 or Win64.</p><code>FMXBridge_x64.dll</code></article>
+        <article><span>02</span><h3 data-i18n="step2t">Include the declarations</h3><p data-i18n="step2p">Add FMXBridgeHandle.iss to your Inno Setup script and deploy the matching DLL.</p><code>#include "Modules\FMXBridgeHandle.iss"</code></article>
+        <article><span>03</span><h3 data-i18n="step3t">Create an FMX form</h3><p data-i18n="step3p">Initialize the bridge, create a form and add FMX controls from Pascal Script.</p><code>MainForm := InitFormHandle;</code></article>
+      </div>
+      <div class="requirements"><div><b data-i18n="requirements">Requirements</b><span>RAD Studio / Delphi with FMX · Inno Setup 7.0.0+</span></div><div><b data-i18n="external">External dependencies</b><span>RadiantShapes FMX · Skia4Delphi (when SKIA is enabled)</span></div><a href="https://github.com/audiofeel/FMXBridge/blob/master/FMXBridge-Help.html" target="_blank" rel="noreferrer" data-i18n="fullDocs">Full documentation ↗</a></div>
+    </section>
+
+    <section class="section wrap architecture-section" id="architecture">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="archEyebrow">HOW IT FITS TOGETHER</div><h2 data-i18n="archTitle">A bridge inside the installer process.</h2></div><p data-i18n="archLead">FMXBridge exposes Delphi interfaces to Inno Setup Pascal Script. The installer remains responsible for setup operations.</p></div>
+      <div class="architecture-flow">
+        <div class="architecture-node"><span>01</span><b>Inno Setup</b><small>Pascal Script · ISS</small></div>
+        <div class="architecture-arrow">↔</div>
+        <div class="architecture-node architecture-core"><span>02</span><b>FMXBridge.dll</b><small>Delphi interfaces · stdcall</small></div>
+        <div class="architecture-arrow">↔</div>
+        <div class="architecture-node"><span>03</span><b>FireMonkey</b><small>FMX controls · Windows API</small></div>
+      </div>
+      <p class="architecture-note" data-i18n="archNote">The ISS declarations and DLL interface definitions must stay synchronized. This is a Delphi / FireMonkey interface, not a generic C ABI.</p>
+    </section>
+
+    <section class="cta wrap">
+      <div><div class="eyebrow" data-i18n="ctaEyebrow">OPEN SOURCE PROJECT</div><h2 data-i18n="ctaTitle">Build a different kind of installer.</h2><p data-i18n="ctaLead">Explore the source, run the examples and adapt the interface to your setup.</p></div>
+      <a class="button button-primary" href="https://github.com/audiofeel/FMXBridge" target="_blank" rel="noreferrer" data-i18n="viewGithub">View FMXBridge on GitHub ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#top"><img src="../Examples/Files/setup.ico" alt="" width="26" height="26"><span>FMXBridge</span></a><span data-i18n="footer">Delphi · FireMonkey · Inno Setup</span><span>© audiofeel</span></footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
