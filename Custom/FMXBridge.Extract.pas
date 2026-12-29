@@ -46,7 +46,7 @@ type
       : WideString): Integer; stdcall;
     function ClearArchives: Integer; stdcall;
     function GetArchiveCount: Integer; stdcall;
-    function ExtractAll(const OutputDirectory: WideString;
+    function ExtractAll(const OutputDirectory, WorkDirectory: WideString;
       Callback: TFAExtractProgressEvent): Integer; stdcall;
     function GetProgress(var Progress: TFAExtractProgress): Integer; stdcall;
     function GetCurrentArchive: WideString; stdcall;
@@ -96,6 +96,7 @@ type
     FCurrentFile: string;
     FCompletedFiles: array of string;
     FOutputDirectory: string;
+    FWorkDirectory: string;
     FCallback: TFAExtractProgressEvent;
     FErrorCode: Integer;
     FErrorMessage: string;
@@ -160,7 +161,7 @@ type
       : WideString): Integer; stdcall;
     function ClearArchives: Integer; stdcall;
     function GetArchiveCount: Integer; stdcall;
-    function ExtractAll(const OutputDirectory: WideString;
+    function ExtractAll(const OutputDirectory, WorkDirectory: WideString;
       Callback: TFAExtractProgressEvent): Integer; stdcall;
     function GetProgress(var Progress: TFAExtractProgress): Integer; stdcall;
     function GetCurrentArchive: WideString; stdcall;
@@ -212,6 +213,7 @@ const
   FAEXTRACT_ERR_PASSWORD_TOO_LONG = -10010;
   FAEXTRACT_ERR_INVALID_ARCHIVE_INDEX = -10011;
   FAEXTRACT_ERR_INVALID_ARCHIVE_FOLDER = -10012;
+  FAEXTRACT_ERR_WORK_DIRECTORY = -10013;
 
   FAEXTRACT_TIME_UNKNOWN = -1;
 
@@ -599,6 +601,7 @@ begin
   FLock.Init;
   FModule := 0;
   FModuleDirectory := '';
+  FWorkDirectory := '';
   FUnarcRun := nil;
   FUnarcErrorString := nil;
   FUnarcVersion := nil;
@@ -865,7 +868,7 @@ begin
     EffectiveArgs[I] := Args[I];
 
   WriteIndex := InsertIndex;
-  EffectiveArgs[WriteIndex] := '-w' + FModuleDirectory;
+  EffectiveArgs[WriteIndex] := '-w' + FWorkDirectory;
   Inc(WriteIndex);
 
   if FolderInArchive <> '' then
@@ -1639,13 +1642,14 @@ begin
   end;
 end;
 
-function TFAExtract.ExtractAll(const OutputDirectory: WideString;
+function TFAExtract.ExtractAll(const OutputDirectory, WorkDirectory: WideString;
   Callback: TFAExtractProgressEvent): Integer;
 var
   QuitSeen: Boolean;
   QuitCode: Integer;
   NewQuitCode: Integer;
   OutDir: string;
+  WorkDir: string;
   StartError: DWORD;
 begin
   Result := FAEXTRACT_RESULT_FAILED;
@@ -1680,6 +1684,13 @@ begin
     Exit;
   end;
 
+  if FAIsBlank(string(WorkDirectory)) then
+  begin
+    SetFailure(FAEXTRACT_ERR_WORK_DIRECTORY,
+      'Work directory cannot be empty.');
+    Exit;
+  end;
+
   OutDir := FAExpandFileName(string(OutputDirectory));
   if not FAForceDirectories(OutDir) then
   begin
@@ -1688,7 +1699,16 @@ begin
     Exit;
   end;
 
+  WorkDir := FAExpandFileName(string(WorkDirectory));
+  if not FAForceDirectories(WorkDir) then
+  begin
+    SetFailure(FAEXTRACT_ERR_WORK_DIRECTORY,
+      'Unable to create work directory: ' + WorkDir);
+    Exit;
+  end;
+
   FOutputDirectory := FAIncludeBackslash(OutDir);
+  FWorkDirectory := FAIncludeBackslash(WorkDir);
   FCallback := Callback;
   InterlockedExchange(FPauseRequested, 0);
   SetEvent(FPauseEvent);
