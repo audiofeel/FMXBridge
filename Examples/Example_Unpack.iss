@@ -90,6 +90,7 @@ Filename: "{src}\{#Redist2File}"; Parameters: "{#Redist2Args}"; StatusMsg: "Inst
 
 [Code]
 #include "Modules\FMXBridgeHandle.iss"
+#include "Modules\FAExtract.Manifest.iss"
 
 function FAGetTickCount64: Int64;
   external 'GetTickCount64@kernel32.dll stdcall';
@@ -170,8 +171,6 @@ var
   ExitFormCaption  : FText;
   ExitFormYesBtn   : FImageButton;
   ExitFormNoBtn    : FImageButton;
-
-#include "Modules\FAExtract.Manifest.iss"
 
 procedure FMXInit;
 begin
@@ -330,6 +329,7 @@ procedure CalcSize;
 var
   StorageIndex: Integer;
 begin
+  StorageInfo.Refresh;
   StorageIndex:= GetStorageIndex(WizardForm.DirEdit.Text);
 
   if StorageIndex >= 0 then
@@ -1167,7 +1167,7 @@ begin
   ErrorText := '';
 
   try
-    R := Extractor.ExtractAll(ExpandConstant('{app}'), @ProgressCallback);
+    R := Extractor.ExtractAll(ExpandConstant('{app}'), ExpandConstant('{app}'), @ProgressCallback);
   except
     ErrorText := GetExceptionMessage;
   end;
