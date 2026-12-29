@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Constants
-//  Last Updated : 2026-20-12
+//  Last Updated : 2026-29-12
 // =============================================================================
 
 // FMX Colors ------------------------------------------------------------------
@@ -448,5 +448,6 @@ const
   FAEXTRACT_ERR_PASSWORD_TOO_LONG      = -10010;
   FAEXTRACT_ERR_INVALID_ARCHIVE_INDEX  = -10011;
   FAEXTRACT_ERR_INVALID_ARCHIVE_FOLDER = -10012;
+  FAEXTRACT_ERR_WORK_DIRECTORY         = -10013;
 
   FAEXTRACT_TIME_UNKNOWN = -1;
