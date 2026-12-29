@@ -1,7 +1,7 @@
 
 // =============================================================================
 //  FMXBridge Handle
-//  Last Updated : 2026-20-12
+//  Last Updated : 2026-29-12
 // =============================================================================
 
 #if VER < 0x07000000
@@ -9499,7 +9499,7 @@ type
       : WideString): Integer;
     function ClearArchives: Integer;
     function GetArchiveCount: Integer;
-    function ExtractAll(const OutputDirectory: WideString;
+    function ExtractAll(const OutputDirectory, WorkDirectory: WideString;
       Callback: TFAExtractProgressEvent): Integer;
     function GetProgress(var Progress: TFAExtractProgress): Integer;
     function GetCurrentArchive: WideString;
